@@ -1,29 +1,29 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\b.arias\\Downloads\\GitHub\\2DGame\\02-Bubble\\",
+  "WorkspaceRootPath": "C:\\Users\\Admin\\Documents\\GitHub\\Metal_Isaac\\2DGame\\02-Bubble\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{5BE6CA2A-E5A8-40CC-9015-047CE0C78036}|02-Bubble\\02-Bubble.vcxproj|C:\\Users\\b.arias\\Downloads\\GitHub\\2DGame\\02-Bubble\\02-Bubble\\Player.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{5BE6CA2A-E5A8-40CC-9015-047CE0C78036}|02-Bubble\\02-Bubble.vcxproj|C:\\Users\\Admin\\Documents\\GitHub\\Metal_Isaac\\2DGame\\02-Bubble\\02-Bubble\\Player.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{5BE6CA2A-E5A8-40CC-9015-047CE0C78036}|02-Bubble\\02-Bubble.vcxproj|solutionrelative:02-Bubble\\Player.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5BE6CA2A-E5A8-40CC-9015-047CE0C78036}|02-Bubble\\02-Bubble.vcxproj|C:\\Users\\b.arias\\Downloads\\GitHub\\2DGame\\02-Bubble\\02-Bubble\\TileMap.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{5BE6CA2A-E5A8-40CC-9015-047CE0C78036}|02-Bubble\\02-Bubble.vcxproj|C:\\Users\\Admin\\Documents\\GitHub\\Metal_Isaac\\2DGame\\02-Bubble\\02-Bubble\\TileMap.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{5BE6CA2A-E5A8-40CC-9015-047CE0C78036}|02-Bubble\\02-Bubble.vcxproj|solutionrelative:02-Bubble\\TileMap.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5BE6CA2A-E5A8-40CC-9015-047CE0C78036}|02-Bubble\\02-Bubble.vcxproj|C:\\Users\\b.arias\\Downloads\\GitHub\\2DGame\\02-Bubble\\02-Bubble\\Sprite.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{5BE6CA2A-E5A8-40CC-9015-047CE0C78036}|02-Bubble\\02-Bubble.vcxproj|C:\\Users\\Admin\\Documents\\GitHub\\Metal_Isaac\\2DGame\\02-Bubble\\02-Bubble\\Sprite.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{5BE6CA2A-E5A8-40CC-9015-047CE0C78036}|02-Bubble\\02-Bubble.vcxproj|solutionrelative:02-Bubble\\Sprite.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5BE6CA2A-E5A8-40CC-9015-047CE0C78036}|02-Bubble\\02-Bubble.vcxproj|C:\\Users\\b.arias\\Downloads\\GitHub\\2DGame\\02-Bubble\\02-Bubble\\Sprite.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{5BE6CA2A-E5A8-40CC-9015-047CE0C78036}|02-Bubble\\02-Bubble.vcxproj|C:\\Users\\Admin\\Documents\\GitHub\\Metal_Isaac\\2DGame\\02-Bubble\\02-Bubble\\Sprite.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{5BE6CA2A-E5A8-40CC-9015-047CE0C78036}|02-Bubble\\02-Bubble.vcxproj|solutionrelative:02-Bubble\\Sprite.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5BE6CA2A-E5A8-40CC-9015-047CE0C78036}|02-Bubble\\02-Bubble.vcxproj|C:\\Users\\b.arias\\Downloads\\GitHub\\2DGame\\02-Bubble\\02-Bubble\\TileMap.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{5BE6CA2A-E5A8-40CC-9015-047CE0C78036}|02-Bubble\\02-Bubble.vcxproj|C:\\Users\\Admin\\Documents\\GitHub\\Metal_Isaac\\2DGame\\02-Bubble\\02-Bubble\\TileMap.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{5BE6CA2A-E5A8-40CC-9015-047CE0C78036}|02-Bubble\\02-Bubble.vcxproj|solutionrelative:02-Bubble\\TileMap.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5BE6CA2A-E5A8-40CC-9015-047CE0C78036}|02-Bubble\\02-Bubble.vcxproj|C:\\Users\\b.arias\\Downloads\\GitHub\\2DGame\\02-Bubble\\02-Bubble\\Player.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{5BE6CA2A-E5A8-40CC-9015-047CE0C78036}|02-Bubble\\02-Bubble.vcxproj|C:\\Users\\Admin\\Documents\\GitHub\\Metal_Isaac\\2DGame\\02-Bubble\\02-Bubble\\Player.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{5BE6CA2A-E5A8-40CC-9015-047CE0C78036}|02-Bubble\\02-Bubble.vcxproj|solutionrelative:02-Bubble\\Player.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
@@ -34,32 +34,43 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 6,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Document",
               "DocumentIndex": 3,
               "Title": "Sprite.cpp",
-              "DocumentMoniker": "C:\\Users\\b.arias\\Downloads\\GitHub\\2DGame\\02-Bubble\\02-Bubble\\Sprite.cpp",
+              "DocumentMoniker": "C:\\Users\\Admin\\Documents\\GitHub\\Metal_Isaac\\2DGame\\02-Bubble\\02-Bubble\\Sprite.cpp",
               "RelativeDocumentMoniker": "02-Bubble\\Sprite.cpp",
-              "ToolTip": "C:\\Users\\b.arias\\Downloads\\GitHub\\2DGame\\02-Bubble\\02-Bubble\\Sprite.cpp",
+              "ToolTip": "C:\\Users\\Admin\\Documents\\GitHub\\Metal_Isaac\\2DGame\\02-Bubble\\02-Bubble\\Sprite.cpp",
               "RelativeToolTip": "02-Bubble\\Sprite.cpp",
               "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-10-07T10:00:44.669Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-07T10:00:44.669Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
               "Title": "Sprite.h",
-              "DocumentMoniker": "C:\\Users\\b.arias\\Downloads\\GitHub\\2DGame\\02-Bubble\\02-Bubble\\Sprite.h",
+              "DocumentMoniker": "C:\\Users\\Admin\\Documents\\GitHub\\Metal_Isaac\\2DGame\\02-Bubble\\02-Bubble\\Sprite.h",
               "RelativeDocumentMoniker": "02-Bubble\\Sprite.h",
-              "ToolTip": "C:\\Users\\b.arias\\Downloads\\GitHub\\2DGame\\02-Bubble\\02-Bubble\\Sprite.h",
+              "ToolTip": "C:\\Users\\Admin\\Documents\\GitHub\\Metal_Isaac\\2DGame\\02-Bubble\\02-Bubble\\Sprite.h",
               "RelativeToolTip": "02-Bubble\\Sprite.h",
               "ViewState": "AgIAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-10-07T10:00:37.597Z",
+              "WhenOpened": "2025-10-07T10:00:37.597Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Player.cpp",
+              "DocumentMoniker": "C:\\Users\\Admin\\Documents\\GitHub\\Metal_Isaac\\2DGame\\02-Bubble\\02-Bubble\\Player.cpp",
+              "RelativeDocumentMoniker": "02-Bubble\\Player.cpp",
+              "ToolTip": "C:\\Users\\Admin\\Documents\\GitHub\\Metal_Isaac\\2DGame\\02-Bubble\\02-Bubble\\Player.cpp",
+              "RelativeToolTip": "02-Bubble\\Player.cpp",
+              "ViewState": "AgIAAH0AAAAAAAAAAAAAAHEAAABWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-10-07T08:13:45.219Z",
               "EditorCaption": ""
             },
             {
@@ -70,53 +81,37 @@
               "$type": "Document",
               "DocumentIndex": 1,
               "Title": "TileMap.cpp",
-              "DocumentMoniker": "C:\\Users\\b.arias\\Downloads\\GitHub\\2DGame\\02-Bubble\\02-Bubble\\TileMap.cpp",
+              "DocumentMoniker": "C:\\Users\\Admin\\Documents\\GitHub\\Metal_Isaac\\2DGame\\02-Bubble\\02-Bubble\\TileMap.cpp",
               "RelativeDocumentMoniker": "02-Bubble\\TileMap.cpp",
-              "ToolTip": "C:\\Users\\b.arias\\Downloads\\GitHub\\2DGame\\02-Bubble\\02-Bubble\\TileMap.cpp",
+              "ToolTip": "C:\\Users\\Admin\\Documents\\GitHub\\Metal_Isaac\\2DGame\\02-Bubble\\02-Bubble\\TileMap.cpp",
               "RelativeToolTip": "02-Bubble\\TileMap.cpp",
               "ViewState": "AgIAAFMAAAAAAAAAAAAUwNkAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-10-07T08:26:38.05Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-07T08:26:38.05Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
               "Title": "TileMap.h",
-              "DocumentMoniker": "C:\\Users\\b.arias\\Downloads\\GitHub\\2DGame\\02-Bubble\\02-Bubble\\TileMap.h",
+              "DocumentMoniker": "C:\\Users\\Admin\\Documents\\GitHub\\Metal_Isaac\\2DGame\\02-Bubble\\02-Bubble\\TileMap.h",
               "RelativeDocumentMoniker": "02-Bubble\\TileMap.h",
-              "ToolTip": "C:\\Users\\b.arias\\Downloads\\GitHub\\2DGame\\02-Bubble\\02-Bubble\\TileMap.h",
+              "ToolTip": "C:\\Users\\Admin\\Documents\\GitHub\\Metal_Isaac\\2DGame\\02-Bubble\\02-Bubble\\TileMap.h",
               "RelativeToolTip": "02-Bubble\\TileMap.h",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACwAAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-10-07T09:29:07.726Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-07T09:29:07.726Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
               "Title": "Player.h",
-              "DocumentMoniker": "C:\\Users\\b.arias\\Downloads\\GitHub\\2DGame\\02-Bubble\\02-Bubble\\Player.h",
+              "DocumentMoniker": "C:\\Users\\Admin\\Documents\\GitHub\\Metal_Isaac\\2DGame\\02-Bubble\\02-Bubble\\Player.h",
               "RelativeDocumentMoniker": "02-Bubble\\Player.h",
-              "ToolTip": "C:\\Users\\b.arias\\Downloads\\GitHub\\2DGame\\02-Bubble\\02-Bubble\\Player.h",
+              "ToolTip": "C:\\Users\\Admin\\Documents\\GitHub\\Metal_Isaac\\2DGame\\02-Bubble\\02-Bubble\\Player.h",
               "RelativeToolTip": "02-Bubble\\Player.h",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-10-07T09:28:49.897Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Player.cpp",
-              "DocumentMoniker": "C:\\Users\\b.arias\\Downloads\\GitHub\\2DGame\\02-Bubble\\02-Bubble\\Player.cpp",
-              "RelativeDocumentMoniker": "02-Bubble\\Player.cpp",
-              "ToolTip": "C:\\Users\\b.arias\\Downloads\\GitHub\\2DGame\\02-Bubble\\02-Bubble\\Player.cpp",
-              "RelativeToolTip": "02-Bubble\\Player.cpp",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAAACsAAAA6AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-10-07T08:13:45.219Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-07T09:28:49.897Z"
             }
           ]
         }
