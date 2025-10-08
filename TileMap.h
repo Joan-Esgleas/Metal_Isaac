@@ -3,6 +3,7 @@
 
 
 #include <glm/glm.hpp>
+#include <vector>
 #include "Texture.h"
 #include "ShaderProgram.h"
 
@@ -34,6 +35,7 @@ public:
 	bool collisionMoveRight(const glm::ivec2& pos, const glm::ivec2& size) const;
 	bool collisionMoveUp(const glm::ivec2& pos, const glm::ivec2& size) const;
 	bool collisionMoveDown(const glm::ivec2& pos, const glm::ivec2& size) const;
+	std::vector<glm::ivec2> getEnemyPositions() const { return enemyPositions; }
 
 private:
 	bool loadLevel(const string& levelFile);
@@ -48,7 +50,9 @@ private:
 	int tileSize, blockSize;
 	Texture tilesheet;
 	glm::vec2 tileTexSize;
-	int* map;
+	int* foreground;
+	int* background;
+	std::vector<glm::ivec2> enemyPositions;
 
 };
 

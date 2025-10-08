@@ -21,8 +21,8 @@ enum PlayerAnims
 void Player::init(const glm::ivec2 &tileMapPos, ShaderProgram &shaderProgram)
 {
 	bJumping = false;
-	spritesheet.loadFromFile("images/mySolidSnake.png", TEXTURE_PIXEL_FORMAT_RGBA);
-	sprite = Sprite::createSprite(glm::ivec2(128, 128), glm::vec2(0.25, 0.25), &spritesheet, &shaderProgram);
+	spritesheet.loadFromFile("images/mySolidSnake2.png", TEXTURE_PIXEL_FORMAT_RGBA);
+	sprite = Sprite::createSprite(glm::ivec2(PLAYER_SPRITE_SIZE_X, PLAYER_SPRITE_SIZE_Y), glm::vec2(0.25, 0.25), &spritesheet, &shaderProgram);
 	sprite->setNumberAnimations(12);
 	
 		sprite->setAnimationSpeed(STAND_LEFT, 8);
@@ -82,10 +82,10 @@ void Player::update(int deltaTime)
 	{
 		if(sprite->animation() != MOVE_LEFT)
 			sprite->changeAnimation(MOVE_LEFT);
-		posPlayer.x -= 4;
-		if(map->collisionMoveLeft(posPlayer, glm::ivec2(32, 32)))
+		posPlayer.x -= PLAYER_SPEED;
+		if(map->collisionMoveLeft(posPlayer, glm::ivec2(PLAYER_COLISION_SIZE_X, PLAYER_COLISION_SIZE_Y)))
 		{
-			posPlayer.x += 4;
+			posPlayer.x += PLAYER_SPEED;
 			sprite->changeAnimation(STAND_LEFT);
 		}
 	}
@@ -93,10 +93,10 @@ void Player::update(int deltaTime)
 	{
 		if(sprite->animation() != MOVE_RIGHT)
 			sprite->changeAnimation(MOVE_RIGHT);
-		posPlayer.x += 4;
-		if(map->collisionMoveRight(posPlayer, glm::ivec2(32, 32)))
+		posPlayer.x += PLAYER_SPEED;
+		if(map->collisionMoveRight(posPlayer, glm::ivec2(PLAYER_COLISION_SIZE_X, PLAYER_COLISION_SIZE_Y)))
 		{
-			posPlayer.x -= 4;
+			posPlayer.x -= PLAYER_SPEED;
 			sprite->changeAnimation(STAND_RIGHT);
 		}
 	}
@@ -104,10 +104,10 @@ void Player::update(int deltaTime)
 	{
 		if (sprite->animation() != MOVE_UP)
 			sprite->changeAnimation(MOVE_UP);
-		posPlayer.y -= 4;
-		if (map->collisionMoveUp(posPlayer, glm::ivec2(32, 32)))
+		posPlayer.y -= PLAYER_SPEED;
+		if (map->collisionMoveUp(posPlayer, glm::ivec2(PLAYER_COLISION_SIZE_X, PLAYER_COLISION_SIZE_Y)))
 		{
-			posPlayer.y += 4;
+			posPlayer.y += PLAYER_SPEED;
 			sprite->changeAnimation(STAND_UP);
 		}
 	}
@@ -115,10 +115,10 @@ void Player::update(int deltaTime)
 	{
 		if (sprite->animation() != MOVE_DOWN)
 			sprite->changeAnimation(MOVE_DOWN);
-		posPlayer.y += 4;
-		if (map->collisionMoveDown(posPlayer, glm::ivec2(32, 32)))
+		posPlayer.y += PLAYER_SPEED;
+		if (map->collisionMoveDown(posPlayer, glm::ivec2(PLAYER_COLISION_SIZE_X, PLAYER_COLISION_SIZE_Y)))
 		{
-			posPlayer.y -= 4;
+			posPlayer.y -= PLAYER_SPEED;
 			sprite->changeAnimation(STAND_DOWN);
 		}
 	}
@@ -178,9 +178,9 @@ void Player::update(int deltaTime)
 	sprite->setPosition(glm::vec2(float(tileMapDispl.x + posPlayer.x), float(tileMapDispl.y + posPlayer.y)));
 }
 
-void Player::render()
+void Player::render(glm::mat4 modelview)
 {
-	sprite->render();
+	sprite->render(modelview);
 }
 
 void Player::setTileMap(TileMap *tileMap)

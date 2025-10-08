@@ -30,6 +30,11 @@ void Game::keyPressed(int key)
 	keys[key] = true;
 }
 
+void Game::resize(int width, int height)
+{
+	scene.resize(width, height);
+}
+
 void Game::keyReleased(int key)
 {
 	keys[key] = false;

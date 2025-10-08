@@ -6,8 +6,8 @@
 #include "Scene.h"
 
 
-#define SCREEN_WIDTH 1200
-#define SCREEN_HEIGHT 900
+#define SCREEN_WIDTH 512
+#define SCREEN_HEIGHT 480
 
 
 // Game is a singleton (a class with a single instance) that represents our whole application
@@ -37,6 +37,8 @@ public:
 	void mouseMove(int x, int y);
 	void mousePress(int button);
 	void mouseRelease(int button);
+	void resize(int width, int height);
+
 
 	bool getKey(int key) const;
 

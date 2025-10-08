@@ -24,8 +24,10 @@ TileMap::TileMap(const string &levelFile, const glm::vec2 &minCoords, ShaderProg
 
 TileMap::~TileMap()
 {
-	if(map != NULL)
-		delete map;
+	if(foreground != NULL)
+		delete foreground;
+	if (background != NULL)
+		delete background;
 }
 
 
@@ -50,13 +52,13 @@ bool TileMap::loadLevel(const string &levelFile)
 	ifstream fin;
 	string line, tilesheetFile;
 	stringstream sstream;
-	int tile; //pasar a int 
-	
+	string tileStr; // Changed to string to handle both numbers and characters
+
 	fin.open(levelFile.c_str());
-	if(!fin.is_open())
+	if (!fin.is_open())
 		return false;
 	getline(fin, line);
-	if(line.compare(0, 7, "TILEMAP") != 0)
+	if (line.compare(0, 7, "TILEMAP") != 0)
 		return false;
 	getline(fin, line);
 	sstream.str(line);
@@ -76,19 +78,40 @@ bool TileMap::loadLevel(const string &levelFile)
 	sstream.str(line);
 	sstream >> tilesheetSize.x >> tilesheetSize.y;
 	tileTexSize = glm::vec2(1.f / tilesheetSize.x, 1.f / tilesheetSize.y);
-	// Bucle ABAJO cambiar a int
-	//fin >> tile
-	map = new int[mapSize.x * mapSize.y];
-	for(int j=0; j<mapSize.y; j++)
+
+	foreground = new int[mapSize.x * mapSize.y];
+	enemyPositions.clear(); // Clear previous enemy positions
+
+	for (int j = 0; j < mapSize.y; j++)
 	{
-		for(int i=0; i<mapSize.x; i++)
+		for (int i = 0; i < mapSize.x; i++)
 		{
-			fin >> tile;
-			map[j * mapSize.x + i] = tile;
+			fin >> tileStr;
+			if (tileStr == "S") // Check for Soldier character
+			{
+				enemyPositions.push_back(glm::ivec2(i, j));
+				foreground[j * mapSize.x + i] = 0; // Set as empty tile for rendering
+			}
+			else
+			{
+				int tile = std::stoi(tileStr);
+				foreground[j * mapSize.x + i] = tile;
+			}
+		}
+	}
+
+	background = new int[mapSize.x * mapSize.y];
+	for (int j = 0; j < mapSize.y; j++)
+	{
+		for (int i = 0; i < mapSize.x; i++)
+		{
+			fin >> tileStr;
+			int tile = std::stoi(tileStr);
+			background[j * mapSize.x + i] = tile;
 		}
 	}
 	fin.close();
-	
+
 	return true;
 }
 
@@ -104,7 +127,7 @@ void TileMap::prepareArrays(const glm::vec2 &minCoords, ShaderProgram &program)
 	{
 		for(int i=0; i<mapSize.x; i++)
 		{
-			tile = map[j * mapSize.x + i];
+			tile = foreground[j * mapSize.x + i];
 			if(tile != 0)
 			{
 				// Non-empty tile
@@ -129,6 +152,33 @@ void TileMap::prepareArrays(const glm::vec2 &minCoords, ShaderProgram &program)
 				vertices.push_back(posTile.x); vertices.push_back(posTile.y + blockSize);
 				vertices.push_back(texCoordTile[0].x); vertices.push_back(texCoordTile[1].y);
 			}
+			else {
+				tile = background[j * mapSize.x + i];
+				if (tile != 0)
+				{
+					// Non-empty tile
+					nTiles++;
+					posTile = glm::vec2(minCoords.x + i * tileSize, minCoords.y + j * tileSize);
+					texCoordTile[0] = glm::vec2(float((tile - 1) % tilesheetSize.x) / tilesheetSize.x, float((tile - 1) / tilesheetSize.x) / tilesheetSize.y);
+					texCoordTile[1] = texCoordTile[0] + tileTexSize;
+					//texCoordTile[0] += halfTexel;
+					texCoordTile[1] -= halfTexel;
+					// First triangle
+					vertices.push_back(posTile.x); vertices.push_back(posTile.y);
+					vertices.push_back(texCoordTile[0].x); vertices.push_back(texCoordTile[0].y);
+					vertices.push_back(posTile.x + blockSize); vertices.push_back(posTile.y);
+					vertices.push_back(texCoordTile[1].x); vertices.push_back(texCoordTile[0].y);
+					vertices.push_back(posTile.x + blockSize); vertices.push_back(posTile.y + blockSize);
+					vertices.push_back(texCoordTile[1].x); vertices.push_back(texCoordTile[1].y);
+					// Second triangle
+					vertices.push_back(posTile.x); vertices.push_back(posTile.y);
+					vertices.push_back(texCoordTile[0].x); vertices.push_back(texCoordTile[0].y);
+					vertices.push_back(posTile.x + blockSize); vertices.push_back(posTile.y + blockSize);
+					vertices.push_back(texCoordTile[1].x); vertices.push_back(texCoordTile[1].y);
+					vertices.push_back(posTile.x); vertices.push_back(posTile.y + blockSize);
+					vertices.push_back(texCoordTile[0].x); vertices.push_back(texCoordTile[1].y);
+				}
+			}
 		}
 	}
 
@@ -148,15 +198,15 @@ void TileMap::prepareArrays(const glm::vec2 &minCoords, ShaderProgram &program)
 bool TileMap::collisionMoveLeft(const glm::ivec2 &pos, const glm::ivec2 &size) const
 {
 	int x, y0, y1;
-	
-	/*x = pos.x / tileSize;
+
+	x = pos.x / tileSize;
 	y0 = pos.y / tileSize;
 	y1 = (pos.y + size.y - 1) / tileSize;
 	for(int y=y0; y<=y1; y++)
 	{
-		if(map[y*mapSize.x+x] != 0)
+		if(foreground[y*mapSize.x+x] != 0)
 			return true;
-	}*/
+	}
 	
 	return false;
 }
@@ -164,15 +214,15 @@ bool TileMap::collisionMoveLeft(const glm::ivec2 &pos, const glm::ivec2 &size) c
 bool TileMap::collisionMoveRight(const glm::ivec2 &pos, const glm::ivec2 &size) const
 {
 	int x, y0, y1;
-	
-	/*x = (pos.x + size.x - 1) / tileSize;
+
+	x = (pos.x + size.x - 1) / tileSize;
 	y0 = pos.y / tileSize;
 	y1 = (pos.y + size.y - 1) / tileSize;
 	for(int y=y0; y<=y1; y++)
 	{
-		if(map[y*mapSize.x+x] != 0)
+		if(foreground[y*mapSize.x+x] != 0)
 			return true;
-	}*/
+	}
 	
 	return false;
 }
@@ -181,16 +231,16 @@ bool TileMap::collisionMoveUp(const glm::ivec2& pos, const glm::ivec2& size) con
 {
 	int x0, x1, y;
 
-	/*x0 = pos.x / tileSize;
+	x0 = pos.x / tileSize;
 	x1 = (pos.x + size.x - 1) / tileSize;
 	y = pos.y / tileSize;
 	for (int x = x0; x <= x1; x++)
 	{
-		if (map[y*mapSize.x+x] != 0)
+		if (foreground[y*mapSize.x+x] != 0)
 		{
 			return true;
 		}
-	}*/
+	}
 
 	return false;
 }
@@ -198,17 +248,17 @@ bool TileMap::collisionMoveUp(const glm::ivec2& pos, const glm::ivec2& size) con
 bool TileMap::collisionMoveDown(const glm::ivec2 &pos, const glm::ivec2 &size) const
 {
 	int x0, x1, y;
-	
-	/*x0 = pos.x / tileSize;
+
+	x0 = pos.x / tileSize;
 	x1 = (pos.x + size.x - 1) / tileSize;
 	y = (pos.y + size.y - 1) / tileSize;
 	for(int x=x0; x<=x1; x++)
 	{
-		if(map[y*mapSize.x+x] != 0)
+		if(foreground[y*mapSize.x+x] != 0)
 		{
 			return true;
 		}
-	}*/
+	}
 	
 	return false;
 }
