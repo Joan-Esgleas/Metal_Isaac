@@ -416,3 +416,8 @@ Metal-Isaac/
 Metal-Isaac/**
 x64/
 x64/**
+
+#No ignorar las librerias
+!libs/
+!libs/*
+!libs/**
