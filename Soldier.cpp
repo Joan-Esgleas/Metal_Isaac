@@ -86,7 +86,6 @@ bool Soldier::check_colision_player_left() {
 		posSoldier.y <= playerPos.y + PLAYER_COLISION_SIZE_Y &&
 		posSoldier.y + SOLDIER_COLISION_SIZE_Y >= playerPos.y)
 	{
-		std::cout << "COLISION LEFT WITH PLAYER" << std::endl;
 		return true;
 	}
 
@@ -101,7 +100,6 @@ bool Soldier::check_colision_player_right() {
 		posSoldier.y <= playerPos.y + PLAYER_COLISION_SIZE_Y &&
 		posSoldier.y + SOLDIER_COLISION_SIZE_Y >= playerPos.y)
 	{
-		std::cout << "COLISION RIGHT WITH PLAYER" << std::endl;
 		return true;
 	}
 
@@ -116,7 +114,6 @@ bool Soldier::check_colision_player_up() {
 		posSoldier.y <= playerPos.y + PLAYER_COLISION_SIZE_Y &&
 		posSoldier.y + SOLDIER_COLISION_SIZE_Y >= playerPos.y)
 	{
-		std::cout << "COLISION UP WITH PLAYER" << std::endl;
 		return true;
 	}
 
@@ -131,60 +128,55 @@ bool Soldier::check_colision_player_down() {
 		posSoldier.y <= playerPos.y + PLAYER_COLISION_SIZE_Y &&
 		posSoldier.y + SOLDIER_COLISION_SIZE_Y >= playerPos.y)
 	{
-		std::cout << "COLISION DOWN WITH PLAYER" << std::endl;
 		return true;
 	}
 
 	return false;
 }
 
-void Soldier::move(Direction dir) {
-	if (dir == LEFT)
+void Soldier::move() {
+	if (changeDirectionTimer <= 0)
 	{
-		std::cout << "MOVING LEFT" << std::endl;
+		lastDirection = currentDirection;
+	}
+	if (lastDirection == LEFT)
+	{
 		if (sprite->animation() != MOVE_LEFT)
 			sprite->changeAnimation(MOVE_LEFT);
 		posSoldier.x -= SOLDIER_SPEED;
-		check_colision_player_left();
 		if (map->collisionMoveLeft(posSoldier, glm::ivec2(SOLDIER_COLISION_SIZE_X, SOLDIER_COLISION_SIZE_Y)))
 		{
 			posSoldier.x += SOLDIER_SPEED;
 			sprite->changeAnimation(STAND_LEFT);
 		}
 	}
-	else if (dir == RIGHT)
+	else if (lastDirection == RIGHT)
 	{
-		std::cout << "MOVING RIGHT" << std::endl;
 		if (sprite->animation() != MOVE_RIGHT)
 			sprite->changeAnimation(MOVE_RIGHT);
 		posSoldier.x += SOLDIER_SPEED;
-		check_colision_player_right();
 		if (map->collisionMoveRight(posSoldier, glm::ivec2(SOLDIER_COLISION_SIZE_X, SOLDIER_COLISION_SIZE_Y)))
 		{
 			posSoldier.x -= SOLDIER_SPEED;
 			sprite->changeAnimation(STAND_RIGHT);
 		}
 	}
-	else if (dir == UP)
+	else if (lastDirection == UP)
 	{
-		std::cout << "MOVING UP" << std::endl;
 		if (sprite->animation() != MOVE_UP)
 			sprite->changeAnimation(MOVE_UP);
 		posSoldier.y -= SOLDIER_SPEED;
-		check_colision_player_up();
 		if (map->collisionMoveUp(posSoldier, glm::ivec2(SOLDIER_COLISION_SIZE_X, SOLDIER_COLISION_SIZE_Y)))
 		{
 			posSoldier.y += SOLDIER_SPEED;
 			sprite->changeAnimation(STAND_UP);
 		}
 	}
-	else if (dir == DOWN)
+	else if (lastDirection == DOWN)
 	{
-		std::cout << "MOVING DOWN" << std::endl;
 		if (sprite->animation() != MOVE_DOWN)
 			sprite->changeAnimation(MOVE_DOWN);
 		posSoldier.y += SOLDIER_SPEED;
-		check_colision_player_down();
 		if (map->collisionMoveDown(posSoldier, glm::ivec2(SOLDIER_COLISION_SIZE_X, SOLDIER_COLISION_SIZE_Y)))
 		{
 			posSoldier.y -= SOLDIER_SPEED;
@@ -193,27 +185,27 @@ void Soldier::move(Direction dir) {
 	}
 }
 
-void Soldier::move() {
-	changeDirectionTimer = (changeDirectionTimer + 1) % SOLDIER_CHANGE_DIRECTION_DELAY;
-	if(changeDirectionTimer==0)
-	{
-		lastDirection = currentDirection;
-	}
-	move(lastDirection);
+void Soldier::updateTimers(int delta_time) {
+	if (changeDirectionTimer > 0)
+		changeDirectionTimer -= delta_time;
+	else
+		changeDirectionTimer = SOLDIER_CHANGE_DIRECTION_DELAY;
 }
 
+bool Soldier::check_colision_player() {
+	bool r = check_colision_player_left();
+	r = r || check_colision_player_right();
+	r = r || check_colision_player_up();
+	r = r || check_colision_player_down();
+	if(r)
+		std::cout << "COLISION SOLDIER PLAYER" << std::endl;
+	return r;
+}
 
-void Soldier::update(int deltaTime)
-{
-	sprite->update(deltaTime);
+void Soldier::moveTowardsPlayer() {
 	glm::ivec2 playerPos = player->GetPosition();
 	int diffX = playerPos.x - posSoldier.x;
 	int diffY = playerPos.y - posSoldier.y;
-	std::cout <<"" << std::endl;
-	std::cout << "Player pos: (" << playerPos.x << ", " << playerPos.y << ")" << std::endl;
-	std::cout << "Soldier pos: (" << posSoldier.x << ", " << posSoldier.y << ")" << std::endl;
-	std::cout << "DiffX: " << diffX << ", DiffY: " << diffY << std::endl;
-	std::cout <<"" << std::endl;
 	if (abs(diffX) > abs(diffY)) {
 		if (diffX < 0) currentDirection = LEFT;
 		else currentDirection = RIGHT;
@@ -223,7 +215,43 @@ void Soldier::update(int deltaTime)
 		else currentDirection = DOWN;
 	}
 
+	glm::vec2 futurePos = posSoldier;
+	futurePos.x += (currentDirection == LEFT) ? -SOLDIER_SPEED : (currentDirection == RIGHT) ? SOLDIER_SPEED : 0;
+	futurePos.y += (currentDirection == UP) ? -SOLDIER_SPEED : (currentDirection == DOWN) ? SOLDIER_SPEED : 0;
+	if (map->collisionMoveLeft(futurePos, glm::ivec2(SOLDIER_COLISION_SIZE_X, SOLDIER_COLISION_SIZE_Y))) {
+		if(rand() % 2)
+			currentDirection = rand() % 2 == 0 ? UP : DOWN;
+		else
+			currentDirection = RIGHT;
+	}
+	else if (map->collisionMoveRight(futurePos, glm::ivec2(SOLDIER_COLISION_SIZE_X, SOLDIER_COLISION_SIZE_Y))) {
+		if (rand() % 2)
+			currentDirection = rand() % 2 == 0 ? UP : DOWN;
+		else
+			currentDirection = LEFT;
+	}
+	else if (map->collisionMoveUp(futurePos, glm::ivec2(SOLDIER_COLISION_SIZE_X, SOLDIER_COLISION_SIZE_Y))) {
+		if (rand() % 2)
+			currentDirection = rand() % 2 == 0 ? LEFT : RIGHT;
+		else
+			currentDirection = DOWN;
+	}
+	else if (map->collisionMoveDown(futurePos, glm::ivec2(SOLDIER_COLISION_SIZE_X, SOLDIER_COLISION_SIZE_Y))) {
+		if (rand() % 2)
+			currentDirection = rand() % 2 == 0 ? LEFT : RIGHT;
+		else
+			currentDirection = UP;
+	}
+}
+
+void Soldier::update(int deltaTime)
+{
+	sprite->update(deltaTime);
+	updateTimers(deltaTime);
+
+	moveTowardsPlayer();
 	move();
+	
 	if(false)
 	{
 		if ((sprite->animation() == MOVE_LEFT) || (sprite->animation() == PUNCH_LEFT))
@@ -236,6 +264,7 @@ void Soldier::update(int deltaTime)
 			sprite->changeAnimation(STAND_DOWN);
 	}
 
+	check_colision_player();
 	sprite->setPosition(glm::vec2(float(tileMapDispl.x + posSoldier.x), float(tileMapDispl.y + posSoldier.y)));
 }
 

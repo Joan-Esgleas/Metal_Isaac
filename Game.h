@@ -38,6 +38,7 @@ public:
 	void mousePress(int button);
 	void mouseRelease(int button);
 	void resize(int width, int height);
+	void changeScene(string levelFile, glm::ivec2 playerInitialPos);
 
 
 	bool getKey(int key) const;

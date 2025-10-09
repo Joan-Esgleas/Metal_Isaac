@@ -8,9 +8,6 @@
 #define SCREEN_X 0
 #define SCREEN_Y 0
 
-#define INIT_PLAYER_X_TILES 4
-#define INIT_PLAYER_Y_TILES 25
-
 
 Scene::Scene()
 {
@@ -25,8 +22,7 @@ Scene::~Scene()
 	if (player != NULL)
 		delete player;
 
-	for (auto soldier : soldiers)
-	{
+	for (auto soldier : soldiers) {
 		if (soldier != NULL)
 			delete soldier;
 	}
@@ -34,24 +30,32 @@ Scene::~Scene()
 }
 
 
-void Scene::init()
+void Scene::init(string levelFile, glm::ivec2 playerInitPos)
 {
 	initShaders();
-	map = TileMap::createTileMap("levels/level01.txt", glm::vec2(SCREEN_X, SCREEN_Y), texProgram);
+	map = TileMap::createTileMap(levelFile, glm::vec2(SCREEN_X, SCREEN_Y), texProgram);
 	player = new Player();
 	player->init(glm::ivec2(SCREEN_X, SCREEN_Y), texProgram);
-	player->setPosition(glm::vec2(INIT_PLAYER_X_TILES * map->getTileSize(), INIT_PLAYER_Y_TILES * map->getTileSize()));
+	player->setPosition(glm::vec2(playerInitPos.x * map->getTileSize(), playerInitPos.y * map->getTileSize()));
 	player->setTileMap(map);
 	createSoldiersFromMap();
+	createTextsFromMap();
 	projection = glm::ortho(0.f, float(SCREEN_WIDTH), float(SCREEN_HEIGHT), 0.f);
 	currentTime = 0.0f;
 }
 
+void Scene::changeScene(string levelFile, glm::ivec2 playerInitPos) {
+	map = TileMap::createTileMap(levelFile, glm::vec2(SCREEN_X, SCREEN_Y), texProgram);
+	player->setPosition(glm::vec2(playerInitPos.x * map->getTileSize(), playerInitPos.y * map->getTileSize()));
+	player->setTileMap(map);
+	createTextsFromMap();
+	createSoldiersFromMap();
+}
+
 void Scene::createSoldiersFromMap()
 {
-	// Get enemy positions from the map
 	std::vector<glm::ivec2> enemyPositions = map->getEnemyPositions();
-
+	soldiers.clear();
 	for (const auto& pos : enemyPositions)
 	{
 		Soldier* soldier = new Soldier();
@@ -67,9 +71,30 @@ void Scene::update(int deltaTime)
 	currentTime += deltaTime;
 	player->update(deltaTime);
 
-	for (auto soldier : soldiers)
-	{
+	for (auto soldier : soldiers) {
 		soldier->update(deltaTime);
+	}
+}
+
+void Scene::createTextsFromMap()
+{
+	std::vector<std::pair<glm::ivec2, std::string>> textData = map->getTextPositions();
+
+	for (auto text : texts) {
+		if (text != NULL)
+			delete text;
+	}
+	texts.clear();
+
+	for (const auto& data : textData) {
+		Text* text = new Text();
+		if (text->init(data.second)) {
+			text->setPosition(glm::vec2(data.first.x * map->getTileSize(), data.first.y * map->getTileSize()));
+			texts.push_back(text);
+		}
+		else {
+			delete text;
+		}
 	}
 }
 
@@ -81,12 +106,13 @@ void Scene::render()
 	texProgram.setUniformMatrix4f("modelview", modelview);
 	texProgram.setUniform2f("texCoordDispl", 0.f, 0.f);
 	map->render();
-
-	for (auto soldier : soldiers)
-	{
+	for (auto soldier : soldiers) {
 		soldier->render(modelview);
 	}
 	player->render(modelview);
+	for (auto text : texts) {
+		text->render(16, glm::vec4(1.0f, 1.0f, 1.0f, 1.0f), modelview, projection);
+	}
 }
 
 void Scene::initShaders()
@@ -94,8 +120,7 @@ void Scene::initShaders()
 	Shader vShader, fShader;
 
 	vShader.initFromFile(VERTEX_SHADER, "shaders/texture.vert");
-	if (!vShader.isCompiled())
-	{
+	if (!vShader.isCompiled()) {
 		cout << "Vertex Shader Error" << endl;
 		cout << "" << vShader.log() << endl << endl;
 	}

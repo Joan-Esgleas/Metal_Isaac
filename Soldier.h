@@ -12,8 +12,8 @@
 #define SOLDIER_COLISION_SIZE_X 32
 #define SOLDIER_COLISION_SIZE_Y 32
 
-#define SOLDIER_SPEED 2
-#define SOLDIER_CHANGE_DIRECTION_DELAY 6
+#define SOLDIER_SPEED 3
+#define SOLDIER_CHANGE_DIRECTION_DELAY 200
 
 enum Direction { LEFT, RIGHT, UP, DOWN, NONE};
 
@@ -33,9 +33,11 @@ private:
 	bool check_colision_player_right();
 	bool check_colision_player_up();
 	bool check_colision_player_down();
+	bool check_colision_player();
 
-	void move(Direction dir);
 	void move();
+	void updateTimers(int delta_time);
+	void moveTowardsPlayer();
 
 	bool bJumping;
 	glm::ivec2 tileMapDispl, posSoldier;

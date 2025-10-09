@@ -7,7 +7,7 @@ void Game::init()
 {
 	bPlay = true;
 	glClearColor(0.3f, 0.3f, 0.3f, 1.0f);
-	scene.init();
+	scene.init("levels/level01.txt",glm::ivec2(4,25));
 }
 
 bool Game::update(int deltaTime)
@@ -57,5 +57,8 @@ bool Game::getKey(int key) const
 	return keys[key];
 }
 
+void Game::changeScene(string levelFile, glm::ivec2 playerInitialPos) {
+ 	scene.changeScene(levelFile,playerInitialPos);
+}
 
 
