@@ -233,3 +233,37 @@ glm::vec2 Text::getPosition() const
 {
 	return posText;
 }
+
+void Text::renderPrefix(size_t count, const glm::vec2& pixel, int size, const glm::vec4& color, glm::mat4 modelview, glm::mat4 projection)
+{
+	glm::vec2 minTexCoord, maxTexCoord, pos = pixel;
+
+	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+	glEnable(GL_BLEND);
+	program.use();
+	program.setUniformMatrix4f("projection", projection);
+	program.setUniform4f("color", color.r, color.g, color.b, color.a);
+
+	size_t end = std::min(count, text_content.length());
+	for (size_t i = 0; i < end; ++i)
+	{
+		unsigned char ch = text_content[i];
+		glm::mat4 charModelview = glm::translate(modelview, glm::vec3(pos.x + (float(size) / fontSize) * chars[ch - 32].bl, pos.y - (float(size) / fontSize) * chars[ch - 32].bt, 0.f));
+		charModelview = glm::scale(charModelview, (float(size) / fontSize) * glm::vec3(chars[ch - 32].sx, chars[ch - 32].sy, 0.f));
+		program.setUniformMatrix4f("modelview", charModelview);
+		minTexCoord = glm::vec2(float(chars[ch - 32].tx) / textureSize, float(chars[ch - 32].ty) / textureSize);
+		maxTexCoord = glm::vec2(float(chars[ch - 32].tx + chars[ch - 32].sx) / textureSize, float(chars[ch - 32].ty + chars[ch - 32].sy) / textureSize);
+		program.setUniform2f("minTexCoord", minTexCoord.s, minTexCoord.t);
+		program.setUniform2f("maxTexCoord", maxTexCoord.s, maxTexCoord.t);
+		quad->render(textureAtlas);
+		pos.x += (float(size) / fontSize) * chars[ch - 32].ax;
+	}
+
+	glDisable(GL_BLEND);
+}
+
+void Text::renderPrefix(size_t count, int size, const glm::vec4& color, glm::mat4 modelview, glm::mat4 projection)
+{
+	glm::vec2 pixel = glm::vec2(float(tileMapDispl.x + posText.x), float(tileMapDispl.y + posText.y));
+	renderPrefix(count, pixel, size, color, modelview, projection);
+}

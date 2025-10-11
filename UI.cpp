@@ -3,6 +3,7 @@
 #include <fstream>
 #include <sstream>
 #include <vector>
+#include "AnimatedText.h"
 
 using namespace std;
 
@@ -22,14 +23,15 @@ UI::UI(const string& levelFile, ShaderProgram& program)
 
 UI::~UI()
 {
+	free();
+
 	for(auto b : buttons)
 		delete b;
 	for(auto t : texts)
 		delete t;
 	buttons.clear();
 	texts.clear();
-	if (background != NULL)
-		delete background;
+	delete background;
 }
 
 void UI::render(glm::mat4 modelview, glm::mat4 projection) const
@@ -60,6 +62,14 @@ void UI::free()
 {
 	glDeleteBuffers(1, &vbo);
 }
+
+void UI::update(int deltaTime)
+{
+	for (auto* t : texts) {
+		t->update(deltaTime);
+	}
+}
+
 
 bool UI::loadUI(const string& levelFile)
 {
@@ -96,45 +106,88 @@ bool UI::loadUI(const string& levelFile)
 	texts.clear();
 
 	for (int j = 0; j < UISize.y; j++) {
+		getline(fin, line);
+		stringstream lineStream(line);
 		for (int i = 0; i < UISize.x; i++) {
-			fin >> tileStr;
-			if (tileStr[0] == 'T') {
-				string textContent = tileStr.substr(1);
-				Text* text = new Text();
-				if (text->init(textContent)) {
-					text->setPosition(glm::vec2(i * tileSize, j * tileSize));
-					texts.push_back(text);
+			string element;
+			lineStream >> element;
+			
+			if (element[0] == 'T' && element.length() > 1 && element[1] == '(') {
+				size_t openParen = element.find('(');
+				size_t closeParen = element.find(')', openParen);
+				
+				while (closeParen == string::npos && lineStream) {
+					string nextPart;
+					lineStream >> nextPart;
+					element += " " + nextPart;
+					closeParen = element.find(')', openParen);
 				}
-				else {
-					delete text;
+				
+				if (closeParen != string::npos) {
+					string textContent = element.substr(openParen + 1, closeParen - openParen - 1);
+					Text* text = new Text();
+					if (text->init(textContent)) {
+						text->setPosition(glm::vec2(i * tileSize, j * tileSize));
+						texts.push_back(text);
+					}
+					else {
+						delete text;
+					}
 				}
-			} else if (tileStr[0] == 'B') {
-				string buttonContent = tileStr.substr(1);
-				string iconNumber = "";
-				while (buttonContent[0] != 'T') {
-					iconNumber += buttonContent[0];
-					buttonContent = buttonContent.substr(1);
+			} else if (element[0] == 'A' && element.length() > 1 && element[1] == '(') {
+				size_t openParen = element.find('(');
+				size_t closeParen = element.find(')', openParen);
+				
+				while (closeParen == string::npos && lineStream) {
+					string nextPart;
+					lineStream >> nextPart;
+					element += " " + nextPart;
+					closeParen = element.find(')', openParen);
 				}
-				string textContent = buttonContent.substr(1);
-				int iconNum = -1;
-				try {
-					iconNum = std::stoi(iconNumber);
+				
+				if (closeParen != string::npos) {
+					string textContent = element.substr(openParen + 1, closeParen - openParen - 1);
+					AnimatedText* atext = new AnimatedText();
+					atext->init(textContent);
+					atext->setPosition(glm::vec2(i * tileSize, j * tileSize));
+					atext->setSpeed(10.0f);
+					atext->start();
+					texts.push_back(atext);
 				}
-				catch (...) { }
-				if (iconNum >= 0) {
-					ButtonUI* button = new ButtonUI();
-					button->init(textContent, UIsheetFile, glm::ivec2(i * tileSize, j * tileSize), *program,
-						iconNum, 1, glm::vec2(blockSize, blockSize), glm::vec2(tileSize, tileSize));
-					buttons.push_back(button);
+			} else if (element[0] == 'B') {
+				size_t openParen = element.find('(');
+				size_t closeParen = element.find(')', openParen);
+				while (closeParen == string::npos && lineStream) {
+					string nextPart;
+					lineStream >> nextPart;
+					element += " " + nextPart;
+					closeParen = element.find(')', openParen);
 				}
-				else {
-					ButtonUI* button = new ButtonUI();
-					button->init(textContent, UIsheetFile, glm::ivec2(i * tileSize, j * tileSize), *program,
-						0, 1, glm::vec2(0, 0), glm::vec2(tileSize, tileSize));
-					buttons.push_back(button);
+				
+				if (openParen != string::npos && closeParen != string::npos) {
+					string iconNumberStr = element.substr(1, openParen - 1);
+					string textContent = element.substr(openParen + 1, closeParen - openParen - 1);
+					
+					int iconNum = -1;
+					try {
+						iconNum = std::stoi(iconNumberStr);
+					}
+					catch (...) { }
+					
+					if (iconNum >= 0) {
+						ButtonUI* button = new ButtonUI();
+						button->init(textContent, UIsheetFile, glm::ivec2(i * tileSize, j * tileSize), *program,
+							iconNum, 1, glm::vec2(blockSize, blockSize), glm::vec2(tileSize, tileSize));
+						buttons.push_back(button);
+					}
+					else {
+						ButtonUI* button = new ButtonUI();
+						button->init(textContent, UIsheetFile, glm::ivec2(i * tileSize, j * tileSize), *program,
+							0, 1, glm::vec2(0, 0), glm::vec2(tileSize, tileSize));
+						buttons.push_back(button);
+					}
 				}
 			}
-
 		}
 	}
 

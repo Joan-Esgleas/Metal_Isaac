@@ -31,6 +31,7 @@ void SceneMenuIni::init(Player* player)
 void SceneMenuIni::update(int deltaTime)
 {
 	currentTime += deltaTime;
+	ui->update(deltaTime);
 	if (Game::instance().getKey(GLFW_KEY_LEFT) 
 		|| Game::instance().getKey(GLFW_KEY_A))
 	{

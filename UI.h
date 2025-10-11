@@ -25,6 +25,8 @@ public:
 	void hide() { showUI = false; }
 	std::vector<ButtonUI*>& getButtons() { return buttons; }
 
+	void update(int deltaTime);
+
 private:
 	bool loadUI(const string& levelFile);
 	void prepareArrays();

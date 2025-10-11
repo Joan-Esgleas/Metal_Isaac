@@ -19,6 +19,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="AnimatedText.cpp" />
     <ClCompile Include="ButtonUI.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="main.cpp" />
@@ -37,6 +38,7 @@
     <ClCompile Include="UI.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AnimatedText.h" />
     <ClInclude Include="AnimKeyframes.h" />
     <ClInclude Include="ButtonUI.h" />
     <ClInclude Include="Game.h" />

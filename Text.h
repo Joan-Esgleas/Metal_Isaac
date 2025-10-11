@@ -32,19 +32,25 @@ class Text
 
 public:
 	Text();
-	~Text();
+	virtual ~Text();
 
 	bool init(const string& text_content);
 	void destroy();
 
 	ShaderProgram& getProgram();
 	int getSize() const;
-	void render(char c, const glm::vec2& pixel, int size, const glm::vec4& color, glm::mat4 modelview, glm::mat4 projection);
-	void render(const glm::vec2& pixel, int size, const glm::vec4& color, glm::mat4 modelview, glm::mat4 projection);
-	void render(int size, const glm::vec4& color, glm::mat4 modelview, glm::mat4 projection);
+	virtual void update(int deltaTime) {}
+	virtual void render(char c, const glm::vec2& pixel, int size, const glm::vec4& color, glm::mat4 modelview, glm::mat4 projection);
+	virtual void render(const glm::vec2& pixel, int size, const glm::vec4& color, glm::mat4 modelview, glm::mat4 projection);
+	virtual void render(int size, const glm::vec4& color, glm::mat4 modelview, glm::mat4 projection);
 	void setText(const string& str);
 	void setPosition(const glm::vec2& pos);
 	glm::vec2 getPosition() const;
+
+protected:
+	void renderPrefix(size_t count, const glm::vec2& pixel, int size, const glm::vec4& color, glm::mat4 modelview, glm::mat4 projection);
+	void renderPrefix(size_t count, int size, const glm::vec4& color, glm::mat4 modelview, glm::mat4 projection);
+	const string& getText() const { return text_content; }
 
 private:
 	void initShaders();
