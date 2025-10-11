@@ -54,6 +54,15 @@
     <ClCompile Include="Text.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="UI.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneLVL1.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneMenuIni.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AnimKeyframes.h">
@@ -95,6 +104,15 @@
     <ClInclude Include="Text.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="UI.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneLVL1.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneMenuIni.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="shaders\simple.frag">
@@ -117,10 +135,16 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <Text Include="levels\menuIni.txt">
+      <Filter>Resource Files</Filter>
+    </Text>
+    <Text Include="levels\menuLVL.txt">
+      <Filter>Resource Files</Filter>
+    </Text>
     <Text Include="levels\level01.txt">
       <Filter>Resource Files</Filter>
     </Text>
-    <Text Include="levels\menu01.txt">
+    <Text Include="levels\level02.txt">
       <Filter>Resource Files</Filter>
     </Text>
   </ItemGroup>

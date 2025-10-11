@@ -3,7 +3,9 @@
 
 
 #include <GLFW/glfw3.h>
-#include "Scene.h"
+#include "SceneLVL1.h"
+#include "SceneMenuIni.h"
+
 
 
 #define SCREEN_WIDTH 512
@@ -38,8 +40,13 @@ public:
 	void mousePress(int button);
 	void mouseRelease(int button);
 	void resize(int width, int height);
-	void changeScene(string levelFile, glm::ivec2 playerInitialPos);
 
+	void changeScene(Scene* scene, glm::ivec2 posPlayer);
+	void changeScene(Scene* scene);
+
+
+	void buttonStart();
+	void buttonQuit();
 
 	bool getKey(int key) const;
 
@@ -47,8 +54,9 @@ private:
 	bool bPlay; // Continue to play game?
 	bool keys[GLFW_KEY_LAST+1]; // Store key states so that 
 							    // we can have access at any time
-	Scene scene;
-
+	Player* player;
+	Scene* currentScene;
+	int windowWidth, windowHeight;
 };
 
 

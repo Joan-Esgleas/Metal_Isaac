@@ -18,11 +18,11 @@ class TileMap
 {
 
 private:
-	TileMap(const string& levelFile, const glm::vec2& minCoords, ShaderProgram& program);
+	TileMap(const string& levelFile, ShaderProgram& program);
 
 public:
 	// Tile maps can only be created inside an OpenGL context
-	static TileMap* createTileMap(const string& levelFile, const glm::vec2& minCoords, ShaderProgram& program);
+	static TileMap* createTileMap(const string& levelFile, ShaderProgram& program);
 
 	~TileMap();
 
@@ -36,26 +36,23 @@ public:
 	bool collisionMoveUp(const glm::ivec2& pos, const glm::ivec2& size) const;
 	bool collisionMoveDown(const glm::ivec2& pos, const glm::ivec2& size) const;
 	std::vector<glm::ivec2> getEnemyPositions() const { return enemyPositions; }
-	std::vector<std::pair<glm::ivec2, std::string>> getTextPositions() const { return textPositions; }
 
 private:
 	bool loadLevel(const string& levelFile);
-	void prepareArrays(const glm::vec2& minCoords, ShaderProgram& program);
+	void prepareArrays(ShaderProgram& program);
 
 private:
 	GLuint vao;
 	GLuint vbo;
 	GLint posLocation, texCoordLocation;
 	int nTiles;
-	glm::ivec2 position, mapSize, tilesheetSize;
+	glm::ivec2 mapSize, tilesheetSize;
 	int tileSize, blockSize;
 	Texture tilesheet;
 	glm::vec2 tileTexSize;
 	int* foreground;
 	int* background;
 	std::vector<glm::ivec2> enemyPositions;
-	std::vector<std::pair<glm::ivec2, std::string>> textPositions;
-
 
 };
 

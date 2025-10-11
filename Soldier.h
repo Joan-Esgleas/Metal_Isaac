@@ -21,7 +21,7 @@ class Soldier
 {
 
 public:
-	void init(const glm::ivec2& tileMapPos, ShaderProgram& shaderProgram, Player& player);
+	void init(ShaderProgram& shaderProgram, Player& player);
 	void update(int deltaTime);
 	void render(glm::mat4 modelview);
 
@@ -40,7 +40,7 @@ private:
 	void moveTowardsPlayer();
 
 	bool bJumping;
-	glm::ivec2 tileMapDispl, posSoldier;
+	glm::ivec2 posSoldier;
 	int jumpAngle, startY;
 	Texture spritesheet;
 	Sprite* sprite;

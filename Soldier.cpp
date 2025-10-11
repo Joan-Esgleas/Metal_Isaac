@@ -18,7 +18,7 @@ enum SoldierAnims
 };
 
 
-void Soldier::init(const glm::ivec2& tileMapPos, ShaderProgram& shaderProgram, Player& player)
+void Soldier::init(ShaderProgram& shaderProgram, Player& player)
 {
 	bJumping = false;
 	this->player = &player;
@@ -71,8 +71,7 @@ void Soldier::init(const glm::ivec2& tileMapPos, ShaderProgram& shaderProgram, P
 	sprite->addKeyframe(PUNCH_DOWN, glm::vec2(0.5f, 0.75f));
 
 	sprite->changeAnimation(0);
-	tileMapDispl = tileMapPos;
-	sprite->setPosition(glm::vec2(float(tileMapDispl.x + posSoldier.x), float(tileMapDispl.y + posSoldier.y)));
+	sprite->setPosition(glm::vec2(float(posSoldier.x), float(posSoldier.y)));
 
 	lastDirection = NONE;
 	changeDirectionTimer = 0;
@@ -198,7 +197,7 @@ bool Soldier::check_colision_player() {
 	r = r || check_colision_player_up();
 	r = r || check_colision_player_down();
 	if(r)
-		std::cout << "COLISION SOLDIER PLAYER" << std::endl;
+		//std::cout << "COLISION SOLDIER PLAYER" << std::endl;
 	return r;
 }
 
@@ -265,7 +264,7 @@ void Soldier::update(int deltaTime)
 	}
 
 	check_colision_player();
-	sprite->setPosition(glm::vec2(float(tileMapDispl.x + posSoldier.x), float(tileMapDispl.y + posSoldier.y)));
+	sprite->setPosition(glm::vec2(float(posSoldier.x), float(posSoldier.y)));
 }
 
 void Soldier::render(glm::mat4 modelview)
@@ -281,7 +280,7 @@ void Soldier::setTileMap(TileMap* tileMap)
 void Soldier::setPosition(const glm::vec2& pos)
 {
 	posSoldier = pos;
-	sprite->setPosition(glm::vec2(float(tileMapDispl.x + posSoldier.x), float(tileMapDispl.y + posSoldier.y)));
+	sprite->setPosition(glm::vec2(float(posSoldier.x), float(posSoldier.y)));
 }
 
 

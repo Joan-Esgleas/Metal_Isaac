@@ -24,6 +24,8 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Scene.cpp" />
+    <ClCompile Include="SceneLVL1.cpp" />
+    <ClCompile Include="SceneMenuIni.cpp" />
     <ClCompile Include="Shader.cpp" />
     <ClCompile Include="ShaderProgram.cpp" />
     <ClCompile Include="Soldier.cpp" />
@@ -32,6 +34,7 @@
     <ClCompile Include="Texture.cpp" />
     <ClCompile Include="TexturedQuad.cpp" />
     <ClCompile Include="TileMap.cpp" />
+    <ClCompile Include="UI.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AnimKeyframes.h" />
@@ -39,6 +42,8 @@
     <ClInclude Include="Game.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Scene.h" />
+    <ClInclude Include="SceneLVL1.h" />
+    <ClInclude Include="SceneMenuIni.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="ShaderProgram.h" />
     <ClInclude Include="Soldier.h" />
@@ -47,6 +52,7 @@
     <ClInclude Include="Texture.h" />
     <ClInclude Include="TexturedQuad.h" />
     <ClInclude Include="TileMap.h" />
+    <ClInclude Include="UI.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="shaders\simple.frag" />
@@ -58,7 +64,9 @@
   </ItemGroup>
   <ItemGroup>
     <Text Include="levels\level01.txt" />
-    <Text Include="levels\menu01.txt" />
+    <Text Include="levels\level02.txt" />
+    <Text Include="levels\menuIni.txt" />
+    <Text Include="levels\menuLVL.txt" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>

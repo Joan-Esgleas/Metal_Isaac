@@ -22,7 +22,7 @@ class Player
 {
 
 public:
-	void init(const glm::ivec2& tileMapPos, ShaderProgram& shaderProgram);
+	void initGraphics(ShaderProgram& shaderProgram);
 	void update(int deltaTime);
 	void render(glm::mat4 modelview);
 
@@ -32,7 +32,7 @@ public:
 
 private:
 	bool bJumping;
-	glm::ivec2 tileMapDispl, posPlayer;
+	glm::ivec2 posPlayer;
 	int jumpAngle, startY;
 	Texture spritesheet;
 	Sprite* sprite;

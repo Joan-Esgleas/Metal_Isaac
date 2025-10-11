@@ -7,12 +7,16 @@ void Game::init()
 {
 	bPlay = true;
 	glClearColor(0.3f, 0.3f, 0.3f, 1.0f);
-	scene.init("levels/level01.txt",glm::ivec2(4,25));
+	windowHeight = SCREEN_HEIGHT;
+	windowWidth = SCREEN_WIDTH;
+	player = new Player();
+	currentScene = new SceneMenuIni();
+	currentScene->init(player);
 }
 
 bool Game::update(int deltaTime)
 {
-	scene.update(deltaTime);
+	currentScene->update(deltaTime);
 
 	return bPlay;
 }
@@ -20,7 +24,7 @@ bool Game::update(int deltaTime)
 void Game::render()
 {
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-	scene.render();
+	currentScene->render();
 }
 
 void Game::keyPressed(int key)
@@ -32,7 +36,9 @@ void Game::keyPressed(int key)
 
 void Game::resize(int width, int height)
 {
-	scene.resize(width, height);
+	windowHeight = height;
+	windowWidth = width;
+	currentScene->resize(width, height);
 }
 
 void Game::keyReleased(int key)
@@ -57,8 +63,25 @@ bool Game::getKey(int key) const
 	return keys[key];
 }
 
-void Game::changeScene(string levelFile, glm::ivec2 playerInitialPos) {
- 	scene.changeScene(levelFile,playerInitialPos);
+void Game::changeScene(Scene* scene, glm::ivec2 posPlayer)
+{
+	currentScene = scene;
+	currentScene->init(player);
+	player->setPosition(glm::vec2(float(posPlayer.x), float(posPlayer.y)));
+	currentScene->resize(windowWidth, windowHeight);
+}
+void Game::changeScene(Scene* scene)
+{
+	currentScene = scene;
+	currentScene->init(player);
+	currentScene->resize(windowWidth, windowHeight);
 }
 
-
+void Game::buttonStart()
+{
+	changeScene(new SceneLVL1(), glm::ivec2(32, 32));
+}
+void Game::buttonQuit()
+{
+	bPlay = false;
+}

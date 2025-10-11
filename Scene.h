@@ -8,8 +8,7 @@
 #include "TileMap.h"
 #include "Player.h"
 #include "Soldier.h"
-#include "Text.h"
-#include "ButtonUI.h"
+#include "UI.h"
 
 
 
@@ -22,30 +21,22 @@ class Scene
 
 public:
 	Scene();
-	~Scene();
+	virtual ~Scene() = 0;
 
-	void init(string levelFile, glm::ivec2 playerInitPos);
-	void update(int deltaTime);
+	virtual void init(Player* player) = 0;
+	virtual void update(int deltaTime) = 0;
 	void resize(int width, int height);
-	void render();
-	void changeScene(string levelFile, glm::ivec2 playerInitPos);
+	virtual void render() = 0;
 
-private:
+protected:
 	void initShaders();
-	void createSoldiersFromMap();
-	void createTextsFromMap();
 
 
-private:
-	TileMap* map;
-	Player* player;
-	std::vector<Soldier*> soldiers;
+protected:
 	ShaderProgram texProgram;
 	float currentTime;
 	glm::mat4 projection;
 	glm::mat4 modelview;
-	std::vector<Text*> texts;
-
 };
 
 

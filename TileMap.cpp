@@ -8,22 +8,23 @@
 using namespace std;
 
 
-TileMap *TileMap::createTileMap(const string &levelFile, const glm::vec2 &minCoords, ShaderProgram &program)
+TileMap *TileMap::createTileMap(const string &levelFile, ShaderProgram &program)
 {
-	TileMap *map = new TileMap(levelFile, minCoords, program);
+	TileMap *map = new TileMap(levelFile, program);
 	
 	return map;
 }
 
 
-TileMap::TileMap(const string &levelFile, const glm::vec2 &minCoords, ShaderProgram &program)
+TileMap::TileMap(const string &levelFile, ShaderProgram &program)
 {
 	loadLevel(levelFile);
-	prepareArrays(minCoords, program);
+	prepareArrays(program);
 }
 
 TileMap::~TileMap()
 {
+	enemyPositions.clear();
 	if(foreground != NULL)
 		delete foreground;
 	if (background != NULL)
@@ -81,18 +82,12 @@ bool TileMap::loadLevel(const string& levelFile)
 
 	foreground = new int[mapSize.x * mapSize.y];
 	enemyPositions.clear();
-	textPositions.clear();
 
 	for (int j = 0; j < mapSize.y; j++) {
 		for (int i = 0; i < mapSize.x; i++) {
 			fin >> tileStr;
 			if (tileStr == "S") {
 				enemyPositions.push_back(glm::ivec2(i, j));
-				foreground[j * mapSize.x + i] = 0;
-			}
-			else if (tileStr[0] == 'T') {
-				string textContent = tileStr.substr(1);
-				textPositions.push_back(std::make_pair(glm::ivec2(i, j), textContent));
 				foreground[j * mapSize.x + i] = 0;
 			}
 			else {
@@ -116,7 +111,7 @@ bool TileMap::loadLevel(const string& levelFile)
 	return true;
 }
 
-void TileMap::prepareArrays(const glm::vec2& minCoords, ShaderProgram& program)
+void TileMap::prepareArrays(ShaderProgram& program)
 {
 	int tile;
 	glm::vec2 posTile, texCoordTile[2], halfTexel;
@@ -133,7 +128,7 @@ void TileMap::prepareArrays(const glm::vec2& minCoords, ShaderProgram& program)
 			{
 				// Non-empty tile
 				nTiles++;
-				posTile = glm::vec2(minCoords.x + i * tileSize, minCoords.y + j * tileSize);
+				posTile = glm::vec2(i * tileSize, j * tileSize);
 				texCoordTile[0] = glm::vec2(float((tile - 1) % tilesheetSize.x) / tilesheetSize.x, float((tile - 1) / tilesheetSize.x) / tilesheetSize.y);
 				texCoordTile[1] = texCoordTile[0] + tileTexSize;
 				//texCoordTile[0] += halfTexel;
@@ -159,7 +154,7 @@ void TileMap::prepareArrays(const glm::vec2& minCoords, ShaderProgram& program)
 				{
 					// Non-empty tile
 					nTiles++;
-					posTile = glm::vec2(minCoords.x + i * tileSize, minCoords.y + j * tileSize);
+					posTile = glm::vec2(i * tileSize, j * tileSize);
 					texCoordTile[0] = glm::vec2(float((tile - 1) % tilesheetSize.x) / tilesheetSize.x, float((tile - 1) / tilesheetSize.x) / tilesheetSize.y);
 					texCoordTile[1] = texCoordTile[0] + tileTexSize;
 					//texCoordTile[0] += halfTexel;
@@ -183,11 +178,13 @@ void TileMap::prepareArrays(const glm::vec2& minCoords, ShaderProgram& program)
 		}
 	}
 
-	glGenVertexArrays(1, &vao);
-	glBindVertexArray(vao);
-	glGenBuffers(1, &vbo);
-	glBindBuffer(GL_ARRAY_BUFFER, vbo);
-	glBufferData(GL_ARRAY_BUFFER, 24 * nTiles * sizeof(float), &vertices[0], GL_STATIC_DRAW);
+	if (nTiles > 0) {
+		glGenVertexArrays(1, &vao);
+		glBindVertexArray(vao);
+		glGenBuffers(1, &vbo);
+		glBindBuffer(GL_ARRAY_BUFFER, vbo);
+		glBufferData(GL_ARRAY_BUFFER, 24 * nTiles * sizeof(float), &vertices[0], GL_STATIC_DRAW);
+	}
 	posLocation = program.bindVertexAttribute("position", 2, 4 * sizeof(float), 0);
 	texCoordLocation = program.bindVertexAttribute("texCoord", 2, 4 * sizeof(float), (void*)(2 * sizeof(float)));
 }
