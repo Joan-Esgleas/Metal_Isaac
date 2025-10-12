@@ -34,7 +34,7 @@ void SceneLVL1::init(Player* player)
 	map = TileMap::createTileMap("levels/level01.txt", texProgram);
 	ui = UI::createUI("levels/menuLVL.txt", texProgram);
 	this->player = player;
-	this->player->initGraphics(texProgram);
+	this->player->init(texProgram);
 	this->player->setPosition(glm::vec2(4 * map->getTileSize(), 25 * map->getTileSize()));
 	this->player->setTileMap(map);
 	createSoldiersFromMap();
@@ -77,7 +77,7 @@ void SceneLVL1::render()
 	for (auto soldier : soldiers) {
 		soldier->render(modelview);
 	}
-	player->render(modelview);
+	player->render(modelview,texProgram);
 
 	texProgram.use();
 	texProgram.setUniformMatrix4f("projection", projection);

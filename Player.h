@@ -22,15 +22,16 @@ class Player
 {
 
 public:
-	void initGraphics(ShaderProgram& shaderProgram);
+	void init(ShaderProgram& shaderProgram);
 	void update(int deltaTime);
-	void render(glm::mat4 modelview);
+	void render(glm::mat4 modelview, ShaderProgram& shaderProgram);
 
 	void setTileMap(TileMap* tileMap);
 	void setPosition(const glm::vec2& pos);
 	glm::ivec2 GetPosition() { return posPlayer; }
 
 private:
+
 	bool bJumping;
 	glm::ivec2 posPlayer;
 	int jumpAngle, startY;

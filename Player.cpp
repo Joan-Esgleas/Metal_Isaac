@@ -18,7 +18,7 @@ enum PlayerAnims
 };
 
 
-void Player::initGraphics(ShaderProgram &shaderProgram)
+void Player::init(ShaderProgram &shaderProgram)
 {
 	bJumping = false;
 	spritesheet.loadFromFile("images/mySolidSnake2.png", TEXTURE_PIXEL_FORMAT_RGBA);
@@ -177,8 +177,10 @@ void Player::update(int deltaTime)
 	sprite->setPosition(glm::vec2(float(posPlayer.x), float(posPlayer.y)));
 }
 
-void Player::render(glm::mat4 modelview)
+void Player::render(glm::mat4 modelview, ShaderProgram& shaderProgram)
 {
+
+	shaderProgram.setUniform4f("color", 1.0f, 1.0f, 1.0f, 1.0f);
 	sprite->render(modelview);
 }
 
