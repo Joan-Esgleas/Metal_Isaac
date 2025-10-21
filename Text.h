@@ -10,7 +10,7 @@
 
 
 #define NUM_CHARACTERS (128 - 32)
-#define FONT_FILENAME "fonts/OpenSans-Regular.ttf"
+#define FONT_FILENAME "fonts/ARCADECLASSIC.TTF"
 
 
 struct CharMetrics
