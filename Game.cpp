@@ -79,7 +79,7 @@ void Game::changeScene(Scene* scene)
 
 void Game::buttonStart()
 {
-	changeScene(new SceneLVL1(), glm::ivec2(32, 32));
+	changeScene(new SceneLVL1(), glm::ivec2(100, 100));
 }
 void Game::buttonQuit()
 {

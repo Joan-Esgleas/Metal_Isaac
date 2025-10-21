@@ -7,31 +7,62 @@
     "expandedProjectPaths": [
     ],
     "fileStates": {
-        "menu.tmx": {
-            "scale": 1.52890625,
+        "level01.tmx": {
+            "scale": 2.7943359375,
             "selectedLayer": 0,
             "viewCenter": {
-                "x": 128.19621870209505,
-                "y": 120.0204394481349
+                "x": 95.37149647025932,
+                "y": 81.77255888725799
+            }
+        },
+        "menu.tmx": {
+            "scale": 2.7943359375,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 128.1163067030125,
+                "y": 120.06430418676175
+            }
+        },
+        "myJungle1.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "myMenu.tsx": {
+            "scaleInDock": 2
+        },
+        "myUI.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 5.5
+        },
+        "ui.tmx": {
+            "scale": 2.7943359375,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 146.90431257426434,
+                "y": 124.71657230726217
             }
         }
     },
     "last.externalTilesetPath": "D:/Fernando/Documents/GitHub/Metal_Isaac/images",
-    "last.imagePath": "D:/Fernando/Documents/GitHub/Metal_Isaac/images",
-    "map.height": 15,
+    "last.imagePath": "C:/Users/Admin/Documents/GitHub/Metal_Isaac/images",
+    "map.height": 30,
     "map.lastUsedFormat": "tmx",
-    "map.tileHeight": 16,
-    "map.tileWidth": 16,
-    "map.width": 16,
+    "map.tileHeight": 8,
+    "map.tileWidth": 8,
+    "map.width": 32,
     "openFiles": [
     ],
     "project": "menu.tiled-project",
     "recentFiles": [
+        "ui.tmx",
+        "menu.tmx",
+        "myUI.tsx",
+        "myJungle1.tsx"
     ],
     "tileset.lastUsedFilter": "Todos los archivos (*)",
     "tileset.lastUsedFormat": "tsx",
     "tileset.tileSize": {
-        "height": 16,
-        "width": 16
+        "height": 8,
+        "width": 8
     }
 }

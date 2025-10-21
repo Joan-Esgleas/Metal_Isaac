@@ -35,7 +35,7 @@ void SceneLVL1::init(Player* player)
 	ui = UI::createUI("levels/menuLVL.txt", texProgram);
 	this->player = player;
 	this->player->init(texProgram);
-	this->player->setPosition(glm::vec2(4 * map->getTileSize(), 25 * map->getTileSize()));
+	this->player->setPosition(glm::vec2(10 * map->getTileSize(), 10 * map->getTileSize()));
 	this->player->setTileMap(map);
 	createSoldiersFromMap();
 	projection = glm::ortho(0.f, float(SCREEN_WIDTH), float(SCREEN_HEIGHT), 0.f);
