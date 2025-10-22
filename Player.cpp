@@ -5,111 +5,196 @@
 #include "Game.h"
 
 
+#define JUMP_ANGLE_STEP 4
+#define JUMP_HEIGHT 96
+#define FALL_STEP 4
+
+
+enum PlayerAnims
+{
+	STAND_LEFT, STAND_RIGHT, STAND_UP, STAND_DOWN, 
+	MOVE_LEFT, MOVE_RIGHT, MOVE_UP, MOVE_DOWN,
+	PUNCH_LEFT, PUNCH_RIGHT, PUNCH_UP, PUNCH_DOWN
+};
+
+
 void Player::init(ShaderProgram &shaderProgram)
 {
-	colision_size.x = 32;
-	colision_size.y = 32;
-	Fist* fist = new Fist();
-	fist->init(shaderProgram);
-	fist->setCollision(colision_size);
+	bJumping = false;
+	spritesheet.loadFromFile("images/mySolidSnake2.png", TEXTURE_PIXEL_FORMAT_RGBA);
+	sprite = Sprite::createSprite(glm::ivec2(PLAYER_SPRITE_SIZE_X, PLAYER_SPRITE_SIZE_Y), glm::vec2(0.25, 0.25), &spritesheet, &shaderProgram);
+	sprite->setNumberAnimations(12);
+	
+		sprite->setAnimationSpeed(STAND_LEFT, 8);
+		sprite->addKeyframe(STAND_LEFT, glm::vec2(0.f, 0.f));
+		
+		sprite->setAnimationSpeed(STAND_RIGHT, 8);
+		sprite->addKeyframe(STAND_RIGHT, glm::vec2(0.25f, 0.f));
 
-	Gun* gun = new Gun();
-	gun->init(shaderProgram);
+		sprite->setAnimationSpeed(STAND_UP, 8);
+		sprite->addKeyframe(STAND_UP, glm::vec2(0.75f, 0.f));
 
-	currentWeapon = gun;
-	sprite_size = currentWeapon->GetSpriteSize();
+		sprite->setAnimationSpeed(STAND_DOWN, 8);
+		sprite->addKeyframe(STAND_DOWN, glm::vec2(0.5f, 0.f));
+		
+		sprite->setAnimationSpeed(MOVE_LEFT, 8);
+		//sprite->addKeyframe(MOVE_LEFT, glm::vec2(0.f, 0.f));
+		sprite->addKeyframe(MOVE_LEFT, glm::vec2(0.f, 0.25f));
+		sprite->addKeyframe(MOVE_LEFT, glm::vec2(0.f, 0.5f));
+		
+		sprite->setAnimationSpeed(MOVE_RIGHT, 8);
+		//sprite->addKeyframe(MOVE_RIGHT, glm::vec2(0.25, 0.f));
+		sprite->addKeyframe(MOVE_RIGHT, glm::vec2(0.25, 0.25f));
+		sprite->addKeyframe(MOVE_RIGHT, glm::vec2(0.25, 0.5f));
 
-	movement_speed = 2;
+		sprite->setAnimationSpeed(MOVE_UP, 8);
+		//sprite->addKeyframe(MOVE_UP, glm::vec2(0.f, 0.f));
+		sprite->addKeyframe(MOVE_UP, glm::vec2(0.75f, 0.25f));
+		sprite->addKeyframe(MOVE_UP, glm::vec2(0.75f, 0.5f));
 
-	color = currentWeapon->GetColor();
+		sprite->setAnimationSpeed(MOVE_DOWN, 8);
+		//sprite->addKeyframe(MOVE_DOWN, glm::vec2(0.25, 0.f));
+		sprite->addKeyframe(MOVE_DOWN, glm::vec2(0.5, 0.25f));
+		sprite->addKeyframe(MOVE_DOWN, glm::vec2(0.5, 0.5f));
 
-	health = 100;
+		sprite->setAnimationSpeed(PUNCH_LEFT, 8);
+		sprite->addKeyframe(PUNCH_LEFT, glm::vec2(0.f, 0.75f));
 
-	spritesheet = currentWeapon->GetSpritesheet();
-	sprite = currentWeapon->GetSprite();
-	sprite->setPosition(glm::vec2(float(position.x), float(position.y)));
+		sprite->setAnimationSpeed(PUNCH_RIGHT, 8);
+		sprite->addKeyframe(PUNCH_RIGHT, glm::vec2(0.25f, 0.75f));
+
+		sprite->setAnimationSpeed(PUNCH_UP, 8);
+		sprite->addKeyframe(PUNCH_UP, glm::vec2(0.75f, 0.75f));
+
+		sprite->setAnimationSpeed(PUNCH_DOWN, 8);
+		sprite->addKeyframe(PUNCH_DOWN, glm::vec2(0.5f, 0.75f));
+		
+	sprite->changeAnimation(0);
+	sprite->setPosition(glm::vec2(float(posPlayer.x), float(posPlayer.y)));
+	
 }
 
 void Player::update(int deltaTime)
 {
 	sprite->update(deltaTime);
-	color = glm::fvec4(1.0f, 1.0f, 1.0f, 1.0f);
-	if (Game::instance().getKey(GLFW_KEY_Z))
+	if(Game::instance().getKey(GLFW_KEY_LEFT) || Game::instance().getKey(GLFW_KEY_A))
 	{
-		if (currentWeapon->can_attack()) {
-			currentWeapon->setTileMap(map);
-			currentWeapon->attack();
-			for (auto enemy : enemies) {
-				currentWeapon->hit(*enemy);
-			}
-
-		}
-	}
-	else if(Game::instance().getKey(GLFW_KEY_LEFT) || Game::instance().getKey(GLFW_KEY_A))
-	{
-		currentWeapon->changeAnimation(4);
-		position.x -= movement_speed;
-		if(map->collisionMoveLeft(position, glm::ivec2(colision_size.x, colision_size.y)))
+		if(sprite->animation() != MOVE_LEFT)
+			sprite->changeAnimation(MOVE_LEFT);
+		posPlayer.x -= PLAYER_SPEED;
+		if(map->collisionMoveLeft(posPlayer, glm::ivec2(PLAYER_COLISION_SIZE_X, PLAYER_COLISION_SIZE_Y)))
 		{
-			position.x += movement_speed;
-			currentWeapon->changeAnimation(0);
+			posPlayer.x += PLAYER_SPEED;
+			sprite->changeAnimation(STAND_LEFT);
 		}
 	}
 	else if(Game::instance().getKey(GLFW_KEY_RIGHT) || Game::instance().getKey(GLFW_KEY_D))
 	{
-		currentWeapon->changeAnimation(5);
-		position.x += movement_speed;
-		if(map->collisionMoveRight(position, glm::ivec2(colision_size.x, colision_size.y)))
+		if(sprite->animation() != MOVE_RIGHT)
+			sprite->changeAnimation(MOVE_RIGHT);
+		posPlayer.x += PLAYER_SPEED;
+		if(map->collisionMoveRight(posPlayer, glm::ivec2(PLAYER_COLISION_SIZE_X, PLAYER_COLISION_SIZE_Y)))
 		{
-			position.x -= movement_speed;
-			currentWeapon->changeAnimation(1);
+			posPlayer.x -= PLAYER_SPEED;
+			sprite->changeAnimation(STAND_RIGHT);
 		}
 	}
 	else if (Game::instance().getKey(GLFW_KEY_UP) || Game::instance().getKey(GLFW_KEY_W))
 	{
-		currentWeapon->changeAnimation(6);
-		position.y -= movement_speed;
-		if (map->collisionMoveUp(position, glm::ivec2(colision_size.x, colision_size.y)))
+		if (sprite->animation() != MOVE_UP)
+			sprite->changeAnimation(MOVE_UP);
+		posPlayer.y -= PLAYER_SPEED;
+		if (map->collisionMoveUp(posPlayer, glm::ivec2(PLAYER_COLISION_SIZE_X, PLAYER_COLISION_SIZE_Y)))
 		{
-			position.y += movement_speed;
-			currentWeapon->changeAnimation(2);
+			posPlayer.y += PLAYER_SPEED;
+			sprite->changeAnimation(STAND_UP);
 		}
 	}
 	else if (Game::instance().getKey(GLFW_KEY_DOWN) || Game::instance().getKey(GLFW_KEY_S))
 	{
-		currentWeapon->changeAnimation(7);
-		position.y += movement_speed;
-		if (map->collisionMoveDown(position, glm::ivec2(colision_size.x, colision_size.y)))
+		if (sprite->animation() != MOVE_DOWN)
+			sprite->changeAnimation(MOVE_DOWN);
+		posPlayer.y += PLAYER_SPEED;
+		if (map->collisionMoveDown(posPlayer, glm::ivec2(PLAYER_COLISION_SIZE_X, PLAYER_COLISION_SIZE_Y)))
 		{
-			position.y -= movement_speed;
-			currentWeapon->changeAnimation(3);
+			posPlayer.y -= PLAYER_SPEED;
+			sprite->changeAnimation(STAND_DOWN);
+		}
+	}
+	else if (Game::instance().getKey(GLFW_KEY_Z))
+	{
+		if (sprite->animation() == STAND_LEFT)
+			sprite->changeAnimation(PUNCH_LEFT);
+		if (sprite->animation() == STAND_RIGHT)
+			sprite->changeAnimation(PUNCH_RIGHT);
+		if (sprite->animation() == STAND_UP)
+			sprite->changeAnimation(PUNCH_UP);
+		if (sprite->animation() == STAND_DOWN)
+			sprite->changeAnimation(PUNCH_DOWN);
+	}
+	else
+	{
+		if((sprite->animation() == MOVE_LEFT) || (sprite->animation() == PUNCH_LEFT))
+			sprite->changeAnimation(STAND_LEFT);
+		else if((sprite->animation() == MOVE_RIGHT) || (sprite->animation() == PUNCH_RIGHT))
+			sprite->changeAnimation(STAND_RIGHT);
+		else if ((sprite->animation() == MOVE_UP) || (sprite->animation() == PUNCH_UP))
+			sprite->changeAnimation(STAND_UP);
+		else if ((sprite->animation() == MOVE_DOWN) || (sprite->animation() == PUNCH_DOWN))
+			sprite->changeAnimation(STAND_DOWN);
+	}
+	/**
+	if(bJumping)
+	{
+		jumpAngle += JUMP_ANGLE_STEP;
+		if(jumpAngle == 180)
+		{
+			bJumping = false;
+			posPlayer.y = startY;
+		}
+		else
+		{
+			posPlayer.y = int(startY - 96 * sin(3.14159f * jumpAngle / 180.f));
+			if(jumpAngle > 90)
+				bJumping = !map->collisionMoveDown(posPlayer, glm::ivec2(32, 32), &posPlayer.y);
 		}
 	}
 	else
 	{
-		currentWeapon->ildeAnimation();
+		posPlayer.y += FALL_STEP;
+		if(map->collisionMoveDown(posPlayer, glm::ivec2(32, 32), &posPlayer.y))
+		{
+			if(Game::instance().getKey(GLFW_KEY_UP))
+			{
+				bJumping = true;
+				jumpAngle = 0;
+				startY = posPlayer.y;
+			}
+		}
 	}
-	currentWeapon->update(deltaTime);
-	sprite->setPosition(glm::vec2(float(position.x), float(position.y)));
-}
-
-void Player::setEnemy(Character& enemy){
-	enemies.push_back(&enemy);
-}
-
-void Player::changeWeapon(Weapon& new_weapon) {
-	currentWeapon = &new_weapon;
-	sprite_size = currentWeapon->GetSpriteSize();
-	color = currentWeapon->GetColor();
-	spritesheet = currentWeapon->GetSpritesheet();
-	sprite = currentWeapon->GetSprite();
-	sprite->setPosition(glm::vec2(float(position.x), float(position.y)));
+	**/
+	
+	sprite->setPosition(glm::vec2(float(posPlayer.x), float(posPlayer.y)));
 }
 
 void Player::render(glm::mat4 modelview, ShaderProgram& shaderProgram)
 {
-	shaderProgram.setUniform4f("color", color.r, color.g, color.b, color.a);
+
+	shaderProgram.setUniform4f("color", 1.0f, 1.0f, 1.0f, 1.0f);
 	sprite->render(modelview);
-	currentWeapon->render(modelview,shaderProgram);
 }
+
+void Player::setTileMap(TileMap *tileMap)
+{
+	map = tileMap;
+}
+
+void Player::setPosition(const glm::vec2 &pos)
+{
+	posPlayer = pos;
+	sprite->setPosition(glm::vec2(float(posPlayer.x), float(posPlayer.y)));
+}
+
+
+
 
