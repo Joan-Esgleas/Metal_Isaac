@@ -20,8 +20,12 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AnimatedText.cpp" />
+    <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="ButtonUI.cpp" />
+    <ClCompile Include="Character.cpp" />
+    <ClCompile Include="Fist.cpp" />
     <ClCompile Include="Game.cpp" />
+    <ClCompile Include="Gun.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Scene.cpp" />
@@ -36,12 +40,17 @@
     <ClCompile Include="TexturedQuad.cpp" />
     <ClCompile Include="TileMap.cpp" />
     <ClCompile Include="UI.cpp" />
+    <ClCompile Include="Weapon.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AnimatedText.h" />
     <ClInclude Include="AnimKeyframes.h" />
+    <ClInclude Include="Bullet.h" />
     <ClInclude Include="ButtonUI.h" />
+    <ClInclude Include="Character.h" />
+    <ClInclude Include="Fist.h" />
     <ClInclude Include="Game.h" />
+    <ClInclude Include="Gun.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="SceneLVL1.h" />
@@ -55,6 +64,7 @@
     <ClInclude Include="TexturedQuad.h" />
     <ClInclude Include="TileMap.h" />
     <ClInclude Include="UI.h" />
+    <ClInclude Include="Weapon.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="shaders\simple.frag" />

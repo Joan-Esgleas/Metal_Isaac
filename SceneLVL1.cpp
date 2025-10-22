@@ -37,6 +37,7 @@ void SceneLVL1::init(Player* player)
 	this->player->init(texProgram);
 	this->player->setPosition(glm::vec2(4 * map->getTileSize(), 25 * map->getTileSize()));
 	this->player->setTileMap(map);
+
 	createSoldiersFromMap();
 	projection = glm::ortho(0.f, float(SCREEN_WIDTH), float(SCREEN_HEIGHT), 0.f);
 	currentTime = 0.0f;
@@ -49,10 +50,12 @@ void SceneLVL1::createSoldiersFromMap()
 	for (const auto& pos : enemyPositions)
 	{
 		Soldier* soldier = new Soldier();
-		soldier->init(texProgram, *player);
+		soldier->init(texProgram);
+		soldier->setObjective(*player);
 		soldier->setPosition(glm::vec2(pos.x * map->getTileSize(), pos.y * map->getTileSize()));
 		soldier->setTileMap(map);
 		soldiers.push_back(soldier);
+		player->setEnemy(*soldier);
 	}
 }
 
@@ -60,9 +63,15 @@ void SceneLVL1::update(int deltaTime)
 {
 	currentTime += deltaTime;
 	player->update(deltaTime);
-
-	for (auto soldier : soldiers) {
-		soldier->update(deltaTime);
+	
+	for (auto it = soldiers.begin(); it != soldiers.end(); ) {
+		if ((*it)->GetHealth() <= 0) {
+			it = soldiers.erase(it);
+		}
+		else {
+			(*it)->update(deltaTime);
+			++it;
+		}
 	}
 }
 
@@ -75,10 +84,9 @@ void SceneLVL1::render()
 	texProgram.setUniform2f("texCoordDispl", 0.f, 0.f);
 	map->render();
 	for (auto soldier : soldiers) {
-		soldier->render(modelview);
+		soldier->render(modelview,texProgram);
 	}
 	player->render(modelview,texProgram);
-
 	texProgram.use();
 	texProgram.setUniformMatrix4f("projection", projection);
 	texProgram.setUniform4f("color", 1.0f, 1.0f, 1.0f, 1.0f);

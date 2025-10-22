@@ -4,29 +4,26 @@
 
 #include "Sprite.h"
 #include "TileMap.h"
-#include "Player.h"
+#include "Character.h"
+#include "Bullet.h"
 
-#define SOLDIER_SPRITE_SIZE_X 32
-#define SOLDIER_SPRITE_SIZE_Y 32
-
-#define SOLDIER_COLISION_SIZE_X 32
-#define SOLDIER_COLISION_SIZE_Y 32
-
-#define SOLDIER_SPEED 3
 #define SOLDIER_CHANGE_DIRECTION_DELAY 200
+#define SOLDIER_IDLE_TIME_DELAY 1000
 
 enum Direction { LEFT, RIGHT, UP, DOWN, NONE};
+enum State { ILDE, PATROL, ATTACK};
 
-class Soldier
+class Soldier : public Character
 {
 
 public:
-	void init(ShaderProgram& shaderProgram, Player& player);
-	void update(int deltaTime);
-	void render(glm::mat4 modelview);
+	~Soldier() override;
+	void init(ShaderProgram& shaderProgram) override;
+	void update(int deltaTime) override;
+	void changeState(State state) { currentState = state; };
+	void setObjective(Character& objective);
+	void render(glm::mat4 modelview, ShaderProgram& shaderProgram) override;
 
-	void setTileMap(TileMap* tileMap);
-	void setPosition(const glm::vec2& pos);
 
 private:
 	bool check_colision_player_left();
@@ -35,20 +32,24 @@ private:
 	bool check_colision_player_down();
 	bool check_colision_player();
 
+	void attackPlayer(int deltaTime);
+	void patrol(int deltaTime);
+	void idle(int deltaTime);
+
 	void move();
 	void updateTimers(int delta_time);
 	void moveTowardsPlayer();
 
-	bool bJumping;
-	glm::ivec2 posSoldier;
-	int jumpAngle, startY;
-	Texture spritesheet;
-	Sprite* sprite;
-	TileMap* map;
-	Player* player;
+	bool playerInFieldOfview();
+
+	Character* player;
 	int changeDirectionTimer;
+	int changeIldeDirectionTimer;
 	Direction lastDirection;
 	Direction currentDirection;
+	State currentState;
+
+	Bullet bullet;
 };
 
 

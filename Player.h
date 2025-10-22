@@ -4,40 +4,32 @@
 
 #include "Sprite.h"
 #include "TileMap.h"
-
-#define PLAYER_SPRITE_SIZE_X 32
-#define PLAYER_SPRITE_SIZE_Y 32
-
-#define PLAYER_COLISION_SIZE_X 32
-#define PLAYER_COLISION_SIZE_Y 32
-
-#define PLAYER_SPEED 4
+#include "Character.h"
+#include "Fist.h"
+#include "Gun.h"
 
 
 // Player is basically a Sprite that represents the player. As such it has
 // all properties it needs to track its movement, jumping, and collisions.
 
 
-class Player
+class Player : public Character
 {
 
 public:
-	void init(ShaderProgram& shaderProgram);
-	void update(int deltaTime);
-	void render(glm::mat4 modelview, ShaderProgram& shaderProgram);
+	void init(ShaderProgram& shaderProgram) override;
+	void update(int deltaTime) override;
+	void render(glm::mat4 modelview, ShaderProgram& shaderProgram) override;
+	
 
-	void setTileMap(TileMap* tileMap);
-	void setPosition(const glm::vec2& pos);
-	glm::ivec2 GetPosition() { return posPlayer; }
+	void setEnemy(Character& enemy);
+	void changeWeapon(Weapon& new_weapon);
 
 private:
 
-	bool bJumping;
-	glm::ivec2 posPlayer;
-	int jumpAngle, startY;
-	Texture spritesheet;
-	Sprite* sprite;
-	TileMap* map;
+
+	std::vector<Character*> enemies;
+	Weapon* currentWeapon;
 };
 
 
