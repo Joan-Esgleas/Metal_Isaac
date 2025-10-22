@@ -10,7 +10,7 @@ void Game::init()
 	windowHeight = SCREEN_HEIGHT;
 	windowWidth = SCREEN_WIDTH;
 	player = new Player();
-	currentScene = new SceneMenuIni();
+	currentScene = new SceneLVL1();
 	currentScene->init(player);
 }
 

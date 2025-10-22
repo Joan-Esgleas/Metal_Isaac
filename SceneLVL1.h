@@ -2,6 +2,8 @@
 #define _SCENELVL1_INCLUDE
 
 #include "Scene.h"
+#include "Bullet.h"
+#include "list"
 
 class SceneLVL1 : public Scene
 {
@@ -19,7 +21,7 @@ protected:
 	TileMap* map;
 	UI* ui;
 	Player* player;
-	std::vector<Soldier*> soldiers;
+	std::list<Soldier*> soldiers;
 };
 #endif
 
