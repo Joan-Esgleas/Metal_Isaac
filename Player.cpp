@@ -9,22 +9,20 @@ void Player::init(ShaderProgram &shaderProgram)
 {
 	colision_size.x = 32;
 	colision_size.y = 32;
-	Fist* fist = new Fist();
-	fist->init(shaderProgram);
-	fist->setCollision(colision_size);
-
-	Gun* gun = new Gun();
-	gun->init(shaderProgram);
-
-	currentWeapon = gun;
-	sprite_size = currentWeapon->GetSpriteSize();
-
-	movement_speed = 2;
-
-	color = currentWeapon->GetColor();
 
 	health = 100;
+	movement_speed = 2;
 
+	fist = new Fist();
+	fist->init(shaderProgram);
+	fist->setCollision(colision_size);
+	gun = new Gun();
+	gun->init(shaderProgram);
+
+	currentWeapon = fist;
+
+	sprite_size = currentWeapon->GetSpriteSize();
+	color = currentWeapon->GetColor();
 	spritesheet = currentWeapon->GetSpritesheet();
 	sprite = currentWeapon->GetSprite();
 	sprite->setPosition(glm::vec2(float(position.x), float(position.y)));
@@ -113,3 +111,15 @@ void Player::render(glm::mat4 modelview, ShaderProgram& shaderProgram)
 	currentWeapon->render(modelview,shaderProgram);
 }
 
+void Player::heal() {
+	health = (health+20)%100;
+}
+
+void Player::GetGun() {
+	currentWeapon = gun;
+	sprite_size = currentWeapon->GetSpriteSize();
+	color = currentWeapon->GetColor();
+	spritesheet = currentWeapon->GetSpritesheet();
+	sprite = currentWeapon->GetSprite();
+	sprite->setPosition(glm::vec2(float(position.x), float(position.y)));
+}

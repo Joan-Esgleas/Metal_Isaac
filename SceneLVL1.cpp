@@ -41,6 +41,14 @@ void SceneLVL1::init(Player* player)
 	createSoldiersFromMap();
 	projection = glm::ortho(0.f, float(SCREEN_WIDTH), float(SCREEN_HEIGHT), 0.f);
 	currentTime = 0.0f;
+
+    pickup.init(glm::vec2(4 * map->getTileSize(), 15 * map->getTileSize()), 
+                "images/collectibles_045_yumheart.png", 
+                glm::vec2(16, 16), 
+                glm::vec2(32, 32), 
+                player, 
+                &Player::GetGun,
+                texProgram);
 }
 
 void SceneLVL1::createSoldiersFromMap()
@@ -73,6 +81,9 @@ void SceneLVL1::update(int deltaTime)
 			++it;
 		}
 	}
+
+	// Update the PickUp object
+    pickup.update(deltaTime);
 }
 
 void SceneLVL1::render()
@@ -86,6 +97,10 @@ void SceneLVL1::render()
 	for (auto soldier : soldiers) {
 		soldier->render(modelview,texProgram);
 	}
+
+	// Render the PickUp object
+	pickup.render(modelview, texProgram);
+
 	player->render(modelview,texProgram);
 	texProgram.use();
 	texProgram.setUniformMatrix4f("projection", projection);

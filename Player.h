@@ -20,6 +20,8 @@ public:
 	void init(ShaderProgram& shaderProgram) override;
 	void update(int deltaTime) override;
 	void render(glm::mat4 modelview, ShaderProgram& shaderProgram) override;
+	void GetGun();
+	void heal();
 	
 
 	void setEnemy(Character& enemy);
@@ -27,9 +29,10 @@ public:
 
 private:
 
-
 	std::vector<Character*> enemies;
 	Weapon* currentWeapon;
+	Fist* fist;
+	Gun* gun;
 };
 
 

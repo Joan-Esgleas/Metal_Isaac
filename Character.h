@@ -11,7 +11,7 @@ public:
 	virtual ~Character();
 	virtual void init(ShaderProgram& shaderProgram) = 0;
 	virtual void update(int deltaTime) = 0;
-	virtual void render(glm::mat4 modelview, ShaderProgram& shaderProgram);
+	virtual void render(glm::mat4 modelview, ShaderProgram& shaderProgram) = 0;
 
 	virtual void setTileMap(TileMap* tileMap);
 	virtual void setPosition(const glm::vec2& pos);

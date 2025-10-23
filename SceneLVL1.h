@@ -3,6 +3,7 @@
 
 #include "Scene.h"
 #include "Bullet.h"
+#include "PickUp.h"
 #include "list"
 
 class SceneLVL1 : public Scene
@@ -21,6 +22,8 @@ protected:
 	TileMap* map;
 	UI* ui;
 	Player* player;
+	PickUp pickup;
+
 	std::list<Soldier*> soldiers;
 };
 #endif

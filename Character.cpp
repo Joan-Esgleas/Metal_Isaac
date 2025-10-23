@@ -5,13 +5,6 @@ Character::~Character() {
 	map = NULL;
 }
 
-void Character::render(glm::mat4 modelview, ShaderProgram& shaderProgram)
-{
-
-	shaderProgram.setUniform4f("color", color.r, color.g, color.b, color.a);
-	sprite->render(modelview);
-}
-
 void Character::setTileMap(TileMap* tileMap)
 {
 	map = tileMap;
