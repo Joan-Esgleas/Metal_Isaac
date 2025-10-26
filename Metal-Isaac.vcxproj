@@ -20,9 +20,15 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AnimatedText.cpp" />
+    <ClCompile Include="Audio.cpp" />
+    <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="ButtonUI.cpp" />
+    <ClCompile Include="Character.cpp" />
+    <ClCompile Include="Fist.cpp" />
     <ClCompile Include="Game.cpp" />
+    <ClCompile Include="Gun.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="PickUp.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Scene.cpp" />
     <ClCompile Include="SceneExt1.cpp" />
@@ -59,12 +65,20 @@
     <ClCompile Include="TexturedQuad.cpp" />
     <ClCompile Include="TileMap.cpp" />
     <ClCompile Include="UI.cpp" />
+    <ClCompile Include="Weapon.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AnimatedText.h" />
     <ClInclude Include="AnimKeyframes.h" />
+    <ClInclude Include="Audio.h" />
+    <ClInclude Include="Bullet.h" />
     <ClInclude Include="ButtonUI.h" />
+    <ClInclude Include="Character.h" />
+    <ClInclude Include="Fist.h" />
     <ClInclude Include="Game.h" />
+    <ClInclude Include="Gun.h" />
+    <ClInclude Include="miniaudio.h" />
+    <ClInclude Include="PickUp.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="SceneExt1.h" />
@@ -101,6 +115,7 @@
     <ClInclude Include="TexturedQuad.h" />
     <ClInclude Include="TileMap.h" />
     <ClInclude Include="UI.h" />
+    <ClInclude Include="Weapon.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="shaders\simple.frag" />
@@ -191,13 +206,13 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>.\libs\Simple OpenGL Image Library\src;.\libs\glew-1.13.0\include;.\libs\glm;.\libs\glfw-3.3.8\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>.\libs\freetype-2.3.5-1-bin\include\freetype2;.\libs\freetype-2.3.5-1-bin\include;.\libs\Simple OpenGL Image Library\src;.\libs\glew-1.13.0\include;.\libs\glm;.\libs\glfw-3.3.8\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>.\libs\Simple OpenGL Image Library\projects\VC9\Debug;.\libs\glew-1.13.0\lib\Release\Win32;.\libs\glfw-3.3.8\lib-vc2015;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>SOIL.lib;glew32.lib;glfw3.lib;opengl32.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>.\libs\freetype-2.3.5-1-bin\lib;.\libs\Simple OpenGL Image Library\projects\VC9\Debug;.\libs\glew-1.13.0\lib\Release\Win32;.\libs\glfw-3.3.8\lib-vc2015;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>freetype.lib;SOIL.lib;glew32.lib;glfw3.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">

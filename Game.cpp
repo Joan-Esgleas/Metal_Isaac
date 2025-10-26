@@ -1,6 +1,7 @@
 #include <GL/glew.h>
 #include <GLFW/glfw3.h>
 #include "Game.h"
+#include "Audio.h"
 
 
 void Game::init()
@@ -10,8 +11,12 @@ void Game::init()
 	windowHeight = SCREEN_HEIGHT;
 	windowWidth = SCREEN_WIDTH;
 	player = new Player();
-	currentScene = new SceneMenuIni();
+	currentScene = new SceneLVL1();
 	currentScene->init(player);
+
+	if (Audio::Init()) {
+		Audio::PlayMusic("audio/the_cellar_layer.mp3", 0.2f, true);
+	}
 }
 
 bool Game::update(int deltaTime)

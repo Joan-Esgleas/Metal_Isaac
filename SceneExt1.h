@@ -2,6 +2,9 @@
 #define _SCENEEXT1_INCLUDE
 
 #include "Scene.h"
+#include "Bullet.h"
+#include "PickUp.h"
+#include "list"
 
 class SceneExt1 : public Scene
 {
@@ -19,7 +22,9 @@ protected:
 	TileMap* map;
 	UI* ui;
 	Player* player;
-	std::vector<Soldier*> soldiers;
+	PickUp pickup;
+
+	std::list<Soldier*> soldiers;
 };
 #endif
 
