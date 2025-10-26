@@ -1,10 +1,10 @@
 #include <iostream>
 #include <cmath>
-#include "SceneLVL1.h"
+#include "SceneExt5.h"
 #include <glm/gtc/matrix_transform.hpp>
 #include "Game.h"
 
-SceneLVL1::SceneLVL1() : Scene()
+SceneExt5::SceneExt5() : Scene()
 {
 	map = NULL;
 	player = NULL;
@@ -12,7 +12,7 @@ SceneLVL1::SceneLVL1() : Scene()
 	soldiers.clear();
 }
 
-SceneLVL1::~SceneLVL1() 
+SceneExt5::~SceneExt5() 
 {
 	if (map != NULL)
 		delete map;
@@ -28,10 +28,10 @@ SceneLVL1::~SceneLVL1()
 	soldiers.clear();
 }
 
-void SceneLVL1::init(Player* player)
+void SceneExt5::init(Player* player)
 {
 	initShaders();
-	map = TileMap::createTileMap("levels/level01.txt", texProgram);
+	map = TileMap::createTileMap("levels/ext05.txt", texProgram);
 	ui = UI::createUI("levels/menuLVL.txt", texProgram);
 	this->player = player;
 	this->player->init(texProgram);
@@ -42,7 +42,7 @@ void SceneLVL1::init(Player* player)
 	currentTime = 0.0f;
 }
 
-void SceneLVL1::createSoldiersFromMap()
+void SceneExt5::createSoldiersFromMap()
 {
 	std::vector<glm::ivec2> enemyPositions = map->getEnemyPositions();
 	soldiers.clear();
@@ -56,7 +56,7 @@ void SceneLVL1::createSoldiersFromMap()
 	}
 }
 
-void SceneLVL1::update(int deltaTime)
+void SceneExt5::update(int deltaTime)
 {
 	currentTime += deltaTime;
 	player->update(deltaTime);
@@ -66,7 +66,7 @@ void SceneLVL1::update(int deltaTime)
 	}
 }
 
-void SceneLVL1::render()
+void SceneExt5::render()
 {
 	texProgram.use();
 	texProgram.setUniformMatrix4f("projection", projection);

@@ -1,0 +1,88 @@
+#include <iostream>
+#include <cmath>
+#include "SceneExt4.h"
+#include <glm/gtc/matrix_transform.hpp>
+#include "Game.h"
+
+SceneExt4::SceneExt4() : Scene()
+{
+	map = NULL;
+	player = NULL;
+	ui = NULL;
+	soldiers.clear();
+}
+
+SceneExt4::~SceneExt4() 
+{
+	if (map != NULL)
+		delete map;
+	if (player != NULL)
+		delete player;
+	if (ui != NULL)
+		delete ui;
+
+	for (auto soldier : soldiers) {
+		if (soldier != NULL)
+			delete soldier;
+	}
+	soldiers.clear();
+}
+
+void SceneExt4::init(Player* player)
+{
+	initShaders();
+	map = TileMap::createTileMap("levels/ext04.txt", texProgram);
+	ui = UI::createUI("levels/menuLVL.txt", texProgram);
+	this->player = player;
+	this->player->init(texProgram);
+	this->player->setPosition(glm::vec2(10 * map->getTileSize(), 10 * map->getTileSize()));
+	this->player->setTileMap(map);
+	createSoldiersFromMap();
+	projection = glm::ortho(0.f, float(SCREEN_WIDTH), float(SCREEN_HEIGHT), 0.f);
+	currentTime = 0.0f;
+}
+
+void SceneExt4::createSoldiersFromMap()
+{
+	std::vector<glm::ivec2> enemyPositions = map->getEnemyPositions();
+	soldiers.clear();
+	for (const auto& pos : enemyPositions)
+	{
+		Soldier* soldier = new Soldier();
+		soldier->init(texProgram, *player);
+		soldier->setPosition(glm::vec2(pos.x * map->getTileSize(), pos.y * map->getTileSize()));
+		soldier->setTileMap(map);
+		soldiers.push_back(soldier);
+	}
+}
+
+void SceneExt4::update(int deltaTime)
+{
+	currentTime += deltaTime;
+	player->update(deltaTime);
+
+	for (auto soldier : soldiers) {
+		soldier->update(deltaTime);
+	}
+}
+
+void SceneExt4::render()
+{
+	texProgram.use();
+	texProgram.setUniformMatrix4f("projection", projection);
+	texProgram.setUniform4f("color", 1.0f, 1.0f, 1.0f, 1.0f);
+	texProgram.setUniformMatrix4f("modelview", modelview);
+	texProgram.setUniform2f("texCoordDispl", 0.f, 0.f);
+	map->render();
+	for (auto soldier : soldiers) {
+		soldier->render(modelview);
+	}
+	player->render(modelview,texProgram);
+
+	texProgram.use();
+	texProgram.setUniformMatrix4f("projection", projection);
+	texProgram.setUniform4f("color", 1.0f, 1.0f, 1.0f, 1.0f);
+	texProgram.setUniformMatrix4f("modelview", modelview);
+	texProgram.setUniform2f("texCoordDispl", 0.f, 0.f);
+	ui->render(modelview, projection);
+}

@@ -193,73 +193,66 @@ void TileMap::prepareArrays(ShaderProgram& program)
 // Method collisionMoveDown also corrects Y coordinate if the box is
 // already intersecting a tile below.
 
-bool TileMap::collisionMoveLeft(const glm::ivec2 &pos, const glm::ivec2 &size) const
+bool TileMap::collisionMoveLeft(const glm::ivec2& pos, const glm::ivec2& size) const
 {
-	int x, y0, y1;
+	int x = pos.x / tileSize;
+	int y0 = (pos.y + size.y - 1) / tileSize;
+	int y1 = (pos.y + size.y * 2 - 1) / tileSize;
 
-	x = pos.x / tileSize;
-	y0 = pos.y / tileSize;
-	y1 = (pos.y + size.y - 1) / tileSize;
-	for(int y=y0; y<=y1; y++)
-	{
-		if(foreground[y*mapSize.x+x] != 0)
+	for (int y = y0; y <= y1; y++) {
+		if (x < 0 || x >= mapSize.x || y < 0 || y >= mapSize.y)
+			return true; // fuera del mapa = colisión
+		if (foreground[y * mapSize.x + x] != 0)
 			return true;
 	}
-	
 	return false;
 }
 
-bool TileMap::collisionMoveRight(const glm::ivec2 &pos, const glm::ivec2 &size) const
+bool TileMap::collisionMoveRight(const glm::ivec2& pos, const glm::ivec2& size) const
 {
-	int x, y0, y1;
+	int x = (pos.x + size.x - 1) / tileSize;
+	int y0 = (pos.y + size.y - 1) / tileSize;
+	int y1 = (pos.y + size.y * 2 - 1) / tileSize;
 
-	x = (pos.x + size.x - 1) / tileSize;
-	y0 = pos.y / tileSize;
-	y1 = (pos.y + size.y - 1) / tileSize;
-	for(int y=y0; y<=y1; y++)
-	{
-		if(foreground[y*mapSize.x+x] != 0)
+	for (int y = y0; y <= y1; y++) {
+		if (x < 0 || x >= mapSize.x || y < 0 || y >= mapSize.y)
+			return true;
+		if (foreground[y * mapSize.x + x] != 0)
 			return true;
 	}
-	
 	return false;
 }
 
 bool TileMap::collisionMoveUp(const glm::ivec2& pos, const glm::ivec2& size) const
 {
-	int x0, x1, y;
+	int y = (pos.y + size.y - 1) / tileSize;
+	int x0 = pos.x / tileSize;
+	int x1 = (pos.x + size.x - 1) / tileSize;
 
-	x0 = pos.x / tileSize;
-	x1 = (pos.x + size.x - 1) / tileSize;
-	y = pos.y / tileSize;
-	for (int x = x0; x <= x1; x++)
-	{
-		if (foreground[y*mapSize.x+x] != 0)
-		{
+	for (int x = x0; x <= x1; x++) {
+		if (x < 0 || x >= mapSize.x || y < 0 || y >= mapSize.y)
 			return true;
-		}
+		if (foreground[y * mapSize.x + x] != 0)
+			return true;
 	}
-
 	return false;
 }
 
-bool TileMap::collisionMoveDown(const glm::ivec2 &pos, const glm::ivec2 &size) const
+bool TileMap::collisionMoveDown(const glm::ivec2& pos, const glm::ivec2& size) const
 {
-	int x0, x1, y;
+	int y = (pos.y + size.y * 2 - 1) / tileSize;
+	int x0 = pos.x / tileSize;
+	int x1 = (pos.x + size.x - 1) / tileSize;
 
-	x0 = pos.x / tileSize;
-	x1 = (pos.x + size.x - 1) / tileSize;
-	y = (pos.y + size.y - 1) / tileSize;
-	for(int x=x0; x<=x1; x++)
-	{
-		if(foreground[y*mapSize.x+x] != 0)
-		{
+	for (int x = x0; x <= x1; x++) {
+		if (x < 0 || x >= mapSize.x || y < 0 || y >= mapSize.y)
 			return true;
-		}
+		if (foreground[y * mapSize.x + x] != 0)
+			return true;
 	}
-	
 	return false;
 }
+
 
 
 

@@ -4,27 +4,225 @@
         "width": 2
     },
     "activeFile": "",
+    "automapping.whileDrawing": false,
     "expandedProjectPaths": [
     ],
+    "file.lastUsedOpenFilter": "Todos los archivos (*)",
     "fileStates": {
-        "level01.tmx": {
-            "scale": 2.7943359375,
+        "ext01.tmx": {
+            "scale": 3,
             "selectedLayer": 0,
             "viewCenter": {
-                "x": 95.37149647025932,
-                "y": 81.77255888725799
+                "x": 38.5,
+                "y": 74.83333333333331
+            }
+        },
+        "ext3.tmx": {
+            "scale": 3,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 132.83333333333334,
+                "y": 75.66666666666667
+            }
+        },
+        "ext4.tmx": {
+            "scale": 1.5,
+            "selectedLayer": 2,
+            "viewCenter": {
+                "x": 190.33333333333334,
+                "y": 149.33333333333334
+            }
+        },
+        "ext5.tmx": {
+            "scale": 3,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 125.5,
+                "y": 109.66666666666664
+            }
+        },
+        "ext6.tmx": {
+            "scale": 3,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 128.16666666666663,
+                "y": 116.66666666666664
+            }
+        },
+        "int1.tmx": {
+            "scale": 0.75,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 147.33333333333334,
+                "y": 150
+            }
+        },
+        "int10.tmx": {
+            "scale": 2,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 221.75,
+                "y": 71.75
+            }
+        },
+        "int11.tmx": {
+            "scale": 3,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 12.833333333333336,
+                "y": 112.5
+            }
+        },
+        "int12.tmx": {
+            "scale": 2,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": -30.75,
+                "y": 252.25
+            }
+        },
+        "int13.tmx": {
+            "scale": 0.83818093385214,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": -606.6709220681253,
+                "y": -98.42743573376663
+            }
+        },
+        "int14.tmx": {
+            "scale": 1.5,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": -85,
+                "y": -113
+            }
+        },
+        "int15.tmx": {
+            "scale": 3,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 40.16666666666666,
+                "y": 61.5
+            }
+        },
+        "int16 - copia.tmx": {
+            "scale": 3,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 167.83333333333334,
+                "y": 77
+            }
+        },
+        "int16.tmx": {
+            "scale": 2,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": -18.25,
+                "y": 38.75
+            }
+        },
+        "int18.tmx": {
+            "scale": 2,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 121.25,
+                "y": 89.75
+            }
+        },
+        "int2.tmx": {
+            "scale": 1.5,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": -117.66666666666666,
+                "y": 40.33333333333334
+            }
+        },
+        "int3.tmx": {
+            "scale": 3,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 39.833333333333336,
+                "y": 80.5
+            }
+        },
+        "int4.tmx": {
+            "scale": 1,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": -289.5,
+                "y": 263.5
+            }
+        },
+        "int5.tmx": {
+            "scale": 3,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 42.16666666666666,
+                "y": 90.83333333333331
+            }
+        },
+        "int6.tmx": {
+            "scale": 1,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 15.5,
+                "y": -328.5
+            }
+        },
+        "int7.tmx": {
+            "scale": 3,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 33.833333333333336,
+                "y": 67.16666666666667
+            }
+        },
+        "int8.tmx": {
+            "scale": 2,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 117.25,
+                "y": 66.25
+            }
+        },
+        "int9.tmx": {
+            "scale": 0.75,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 31.333333333333343,
+                "y": 124.66666666666669
+            }
+        },
+        "level01.tmx": {
+            "scale": 2,
+            "selectedLayer": 2,
+            "viewCenter": {
+                "x": 267.25,
+                "y": 221
+            }
+        },
+        "level02.tmx": {
+            "scale": 23,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 246.67391304347825,
+                "y": 7.65217391304348
             }
         },
         "menu.tmx": {
             "scale": 2.7943359375,
             "selectedLayer": 0,
             "viewCenter": {
-                "x": 128.1163067030125,
-                "y": 120.06430418676175
+                "x": 216.6883343817712,
+                "y": 183.94352414901797
             }
         },
         "myJungle1.tsx": {
-            "scaleInDock": 1,
+            "scaleInDock": 3,
+            "scaleInEditor": 1
+        },
+        "myJungleMG.tsx": {
+            "scaleInDock": 2,
             "scaleInEditor": 1
         },
         "myMenu.tsx": {
@@ -38,13 +236,18 @@
             "scale": 2.7943359375,
             "selectedLayer": 0,
             "viewCenter": {
-                "x": 146.90431257426434,
-                "y": 124.71657230726217
+                "x": 98.23443069825959,
+                "y": 140.99951072901376
             }
         }
     },
-    "last.externalTilesetPath": "D:/Fernando/Documents/GitHub/Metal_Isaac/images",
-    "last.imagePath": "C:/Users/Admin/Documents/GitHub/Metal_Isaac/images",
+    "last.externalTilesetPath": "D:/Fernando/Documents/GitHub/Metal_Isaac/levels/tiled",
+    "last.imagePath": "D:/Fernando/Documents/GitHub/Metal_Isaac/images",
+    "last.worldFilePath": "D:/Fernando/Documents/GitHub/Metal_Isaac/levels/tiled",
+    "loadedWorlds": [
+        "D:/Fernando/Documents/GitHub/Metal_Isaac/levels/tiled/Exterior.world",
+        "D:/Fernando/Documents/GitHub/Metal_Isaac/levels/tiled/Exterior.world"
+    ],
     "map.height": 30,
     "map.lastUsedFormat": "tmx",
     "map.tileHeight": 8,
@@ -54,10 +257,18 @@
     ],
     "project": "menu.tiled-project",
     "recentFiles": [
-        "ui.tmx",
-        "menu.tmx",
-        "myUI.tsx",
-        "myJungle1.tsx"
+        "int2.tmx",
+        "int3.tmx",
+        "int4.tmx",
+        "int5.tmx",
+        "int6.tmx",
+        "int7.tmx",
+        "int8.tmx",
+        "int9.tmx",
+        "int10.tmx",
+        "int11.tmx",
+        "int12.tmx",
+        "int13.tmx"
     ],
     "tileset.lastUsedFilter": "Todos los archivos (*)",
     "tileset.lastUsedFormat": "tsx",

@@ -78,7 +78,7 @@ void Soldier::init(ShaderProgram& shaderProgram, Player& player)
 }
 
 bool Soldier::check_colision_player_left() {
-	glm::ivec2 playerPos = player->GetPosition();
+	glm::ivec2 playerPos = player->getPosition();
 
 	if (posSoldier.x <= playerPos.x + PLAYER_COLISION_SIZE_X &&
 		posSoldier.x + SOLDIER_COLISION_SIZE_X >= playerPos.x &&
@@ -92,7 +92,7 @@ bool Soldier::check_colision_player_left() {
 }
 
 bool Soldier::check_colision_player_right() {
-	glm::ivec2 playerPos = player->GetPosition();
+	glm::ivec2 playerPos = player->getPosition();
 
 	if (posSoldier.x <= playerPos.x + PLAYER_COLISION_SIZE_X &&
 		posSoldier.x + SOLDIER_COLISION_SIZE_X >= playerPos.x &&
@@ -106,7 +106,7 @@ bool Soldier::check_colision_player_right() {
 }
 
 bool Soldier::check_colision_player_up() {
-	glm::ivec2 playerPos = player->GetPosition();
+	glm::ivec2 playerPos = player->getPosition();
 
 	if (posSoldier.x <= playerPos.x + PLAYER_COLISION_SIZE_X &&
 		posSoldier.x + SOLDIER_COLISION_SIZE_X >= playerPos.x &&
@@ -120,7 +120,7 @@ bool Soldier::check_colision_player_up() {
 }
 
 bool Soldier::check_colision_player_down() {
-	glm::ivec2 playerPos = player->GetPosition();
+	glm::ivec2 playerPos = player->getPosition();
 
 	if (posSoldier.x <= playerPos.x + PLAYER_COLISION_SIZE_X &&
 		posSoldier.x + SOLDIER_COLISION_SIZE_X >= playerPos.x &&
@@ -202,7 +202,7 @@ bool Soldier::check_colision_player() {
 }
 
 void Soldier::moveTowardsPlayer() {
-	glm::ivec2 playerPos = player->GetPosition();
+	glm::ivec2 playerPos = player->getPosition();
 	int diffX = playerPos.x - posSoldier.x;
 	int diffY = playerPos.y - posSoldier.y;
 	if (abs(diffX) > abs(diffY)) {

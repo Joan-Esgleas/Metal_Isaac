@@ -1,13 +1,13 @@
-#ifndef _SCENELVL1_INCLUDE
-#define _SCENELVL1_INCLUDE
+#ifndef _SCENEINT12_INCLUDE
+#define _SCENEINT12_INCLUDE
 
 #include "Scene.h"
 
-class SceneLVL1 : public Scene
+class SceneInt12 : public Scene
 {
 public:
-	SceneLVL1();
-	~SceneLVL1() override;
+	SceneInt12();
+	~SceneInt12() override;
 	void init(Player* player) override;
 	void update(int deltaTime) override;
 	void render() override;

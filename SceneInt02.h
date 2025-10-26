@@ -1,0 +1,25 @@
+#ifndef _SCENEINT02_INCLUDE
+#define _SCENEINT02_INCLUDE
+
+#include "Scene.h"
+
+class SceneInt02 : public Scene
+{
+public:
+	SceneInt02();
+	~SceneInt02() override;
+	void init(Player* player) override;
+	void update(int deltaTime) override;
+	void render() override;
+
+protected:
+	void createSoldiersFromMap();
+
+protected:
+	TileMap* map;
+	UI* ui;
+	Player* player;
+	std::vector<Soldier*> soldiers;
+};
+#endif
+

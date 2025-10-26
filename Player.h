@@ -8,8 +8,8 @@
 #define PLAYER_SPRITE_SIZE_X 32
 #define PLAYER_SPRITE_SIZE_Y 32
 
-#define PLAYER_COLISION_SIZE_X 32
-#define PLAYER_COLISION_SIZE_Y 32
+#define PLAYER_COLISION_SIZE_X 16
+#define PLAYER_COLISION_SIZE_Y 16
 
 #define PLAYER_SPEED 4
 
@@ -28,7 +28,7 @@ public:
 
 	void setTileMap(TileMap* tileMap);
 	void setPosition(const glm::vec2& pos);
-	glm::ivec2 GetPosition() { return posPlayer; }
+	glm::ivec2 getPosition() { return posPlayer; }
 
 private:
 

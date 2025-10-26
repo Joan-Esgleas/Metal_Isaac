@@ -3,8 +3,33 @@
 
 
 #include <GLFW/glfw3.h>
-#include "SceneLVL1.h"
 #include "SceneMenuIni.h"
+
+#include "SceneExt1.h"
+#include "SceneExt2.h"
+#include "SceneExt3.h"
+#include "SceneExt4.h"
+#include "SceneExt5.h"
+#include "SceneExt6.h"
+
+#include "SceneInt01.h"
+#include "SceneInt02.h"
+#include "SceneInt03.h"
+#include "SceneInt04.h"
+#include "SceneInt05.h"
+#include "SceneInt06.h"
+#include "SceneInt07.h"
+#include "SceneInt08.h"
+#include "SceneInt09.h"
+#include "SceneInt10.h"
+#include "SceneInt11.h"
+#include "SceneInt12.h"
+#include "SceneInt13.h"
+#include "SceneInt14.h"
+#include "SceneInt15.h"
+#include "SceneInt16.h"
+#include "SceneInt17.h"
+#include "SceneInt18.h"
 
 
 
