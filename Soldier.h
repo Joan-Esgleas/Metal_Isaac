@@ -23,6 +23,7 @@ public:
 	void changeState(State state) { currentState = state; };
 	void setObjective(Character& objective);
 	void render(glm::mat4 modelview, ShaderProgram& shaderProgram) override;
+	void takeDamage(int damage) override;
 
 
 private:
@@ -50,6 +51,9 @@ private:
 	State currentState;
 
 	Bullet bullet;
+
+	int hurtTimer; 
+	int hurtDuration;
 };
 
 

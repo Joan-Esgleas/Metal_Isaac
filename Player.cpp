@@ -3,15 +3,20 @@
 #include <GL/glew.h>
 #include "Player.h"
 #include "Game.h"
+#include "Audio.h"
 
 
 void Player::init(ShaderProgram &shaderProgram)
 {
-	colision_size.x = 32;
-	colision_size.y = 32;
+	colision_size.x =32;
+	colision_size.y =32;
 
-	health = 100;
-	movement_speed = 2;
+	health =100;
+	movement_speed =2;
+
+	invincible = false;
+	invincibleTimer =0;
+	invincibleDuration =200;
 
 	fist = new Fist();
 	fist->init(shaderProgram);
@@ -31,11 +36,21 @@ void Player::init(ShaderProgram &shaderProgram)
 void Player::update(int deltaTime)
 {
 	sprite->update(deltaTime);
-	color = glm::fvec4(1.0f, 1.0f, 1.0f, 1.0f);
+
+	if (invincible) {
+		invincibleTimer -= deltaTime;
+		if (invincibleTimer <=0) {
+			invincible = false;
+			invincibleTimer =0;
+		}
+	}
+	color = invincible ? glm::fvec4(1.0f,0.0f,0.0f,1.0f) : glm::fvec4(1.0f,1.0f,1.0f,1.0f);
+
 	if (Game::instance().getKey(GLFW_KEY_Z))
 	{
 		if (currentWeapon->can_attack()) {
 			currentWeapon->setTileMap(map);
+			if(currentWeapon == gun) Audio::PlayOneShot("audio/tear_fire.wav", 0.5f);
 			currentWeapon->attack();
 			for (auto enemy : enemies) {
 				currentWeapon->hit(*enemy);
@@ -122,4 +137,14 @@ void Player::GetGun() {
 	spritesheet = currentWeapon->GetSpritesheet();
 	sprite = currentWeapon->GetSprite();
 	sprite->setPosition(glm::vec2(float(position.x), float(position.y)));
+}
+
+void Player::takeDamage(int damage) {
+	if (invincible)
+		return;
+
+	Character::takeDamage(damage);
+	invincible = true;
+	invincibleTimer = invincibleDuration;
+	Audio::PlayOneShot("audio/hurt_grunt.wav",0.5f);
 }

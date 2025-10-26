@@ -3,7 +3,7 @@
 #include <GL/glew.h>
 #include "Soldier.h"
 #include "Game.h"
-
+#include "Audio.h"
 
 enum SoldierAnims
 {
@@ -36,6 +36,8 @@ void Soldier::init(ShaderProgram& shaderProgram)
 	health = 100;
 
 	bullet.init(shaderProgram);
+	hurtDuration =600;
+	hurtTimer =0;
 
 	changeState(PATROL);
 
@@ -216,7 +218,12 @@ void Soldier::move() {
 }
 
 void Soldier::updateTimers(int delta_time) {
-	if (changeDirectionTimer > 0)
+	if (hurtTimer > 0) {
+		hurtTimer -= delta_time;
+		if (hurtTimer < 0) hurtTimer = 0;
+	}
+
+	if (changeDirectionTimer >0)
 		changeDirectionTimer -= delta_time;
 	else
 		changeDirectionTimer = SOLDIER_CHANGE_DIRECTION_DELAY;
@@ -357,9 +364,14 @@ void Soldier::idle(int deltaTime) {
 
 void Soldier::update(int deltaTime)
 {
+	// Do nothing if dead (prevents interactions and updates)
+	if (GetHealth() <=0) return;
+
 	sprite->update(deltaTime);
 	bullet.update(deltaTime);
 	updateTimers(deltaTime);
+
+	color = (hurtTimer >0) ? glm::fvec4(1.0f,0.0f,0.0f,1.0f) : glm::fvec4(1.0f,1.0f,1.0f,1.0f);
 
 	switch (currentState) {
 		case ILDE:
@@ -382,6 +394,7 @@ void Soldier::update(int deltaTime)
 
 void Soldier::render(glm::mat4 modelview, ShaderProgram& shaderProgram)
 {
+	if (GetHealth() <=0) return; // do not render when dead
 
 	shaderProgram.setUniform4f("color", color.r, color.g, color.b, color.a);
 	sprite->render(modelview);
@@ -446,4 +459,12 @@ bool Soldier::playerInFieldOfview() {
 		break;
 	}
 	return false;
+}
+
+void Soldier::takeDamage(int damage) {
+	if (GetHealth() <=0) return;
+
+	Character::takeDamage(damage);
+	hurtTimer = hurtDuration;
+	Audio::PlayOneShot("audio/monster_yell.wav",0.1f);
 }

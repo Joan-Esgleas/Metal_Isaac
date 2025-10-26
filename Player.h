@@ -26,6 +26,7 @@ public:
 
 	void setEnemy(Character& enemy);
 	void changeWeapon(Weapon& new_weapon);
+	void takeDamage(int damage) override;
 
 private:
 
@@ -33,9 +34,13 @@ private:
 	Weapon* currentWeapon;
 	Fist* fist;
 	Gun* gun;
+	bool invincible = false;
+	int invincibleTimer =0;
+	int invincibleDuration =100;
 };
 
 
 #endif // _PLAYER_INCLUDE
+
 
 
