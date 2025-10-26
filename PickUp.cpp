@@ -19,8 +19,8 @@ void PickUp::update(int deltaTime)
 {
 	if (!isEnabled) return;
 
-    glm::vec2 playerPos = player->GetPosition();
-    glm::vec2 playerSize = player->GetColisionSize();
+    glm::vec2 playerPos = player->getPosition();
+    glm::vec2 playerSize = player->getColisionSize();
 
     if (playerPos.x < position.x + colision_Size.x &&
         playerPos.x + playerSize.x > position.x &&

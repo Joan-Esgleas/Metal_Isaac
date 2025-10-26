@@ -105,7 +105,7 @@ void Soldier::setObjective(Character& objective) {
 
 bool Soldier::check_colision_player_left() {
 	glm::ivec2 playerPos = player->getPosition();
-	glm::ivec2 player_colision = player->GetColisionSize();
+	glm::ivec2 player_colision = player->getColisionSize();
 
 	if (position.x <= playerPos.x + player_colision.x &&
 		position.x + colision_size.x >= playerPos.x &&
@@ -120,7 +120,7 @@ bool Soldier::check_colision_player_left() {
 
 bool Soldier::check_colision_player_right() {
 	glm::ivec2 playerPos = player->getPosition();
-	glm::ivec2 player_colision = player->GetColisionSize();
+	glm::ivec2 player_colision = player->getColisionSize();
 
 
 	if (position.x <= playerPos.x + player_colision.x &&
@@ -136,7 +136,7 @@ bool Soldier::check_colision_player_right() {
 
 bool Soldier::check_colision_player_up() {
 	glm::ivec2 playerPos = player->getPosition();
-	glm::ivec2 player_colision = player->GetColisionSize();
+	glm::ivec2 player_colision = player->getColisionSize();
 
 
 	if (position.x <= playerPos.x + player_colision.x &&
@@ -152,7 +152,7 @@ bool Soldier::check_colision_player_up() {
 
 bool Soldier::check_colision_player_down() {
 	glm::ivec2 playerPos = player->getPosition();
-	glm::ivec2 player_colision = player->GetColisionSize();
+	glm::ivec2 player_colision = player->getColisionSize();
 
 
 	if (position.x <= playerPos.x + player_colision.x &&
@@ -244,6 +244,7 @@ bool Soldier::check_colision_player() {
 
 void Soldier::moveTowardsPlayer() {
 	glm::ivec2 playerPos = player->getPosition();
+	glm::ivec2 posSoldier = this->getPosition();
 	int diffX = playerPos.x - posSoldier.x;
 	int diffY = playerPos.y - posSoldier.y;
 	if (abs(diffX) > abs(diffY)) {
@@ -288,7 +289,7 @@ void Soldier::attackPlayer(int deltaTime) {
 	if (!bullet.isActive()) {
 		bullet.setTileMap(map);
 		bullet.setPosition(position);
-		glm::vec2 diff = player->GetPosition() - position;
+		glm::vec2 diff = player->getPosition() - position;
 		if (diff == glm::vec2(0.0f))
 			diff = glm::vec2(1.0f, 0.0f);
 		bullet.setDirection(glm::normalize(diff));
@@ -404,7 +405,7 @@ void Soldier::render(glm::mat4 modelview, ShaderProgram& shaderProgram)
 
 bool Soldier::playerInFieldOfview() {
 
-	glm::vec2 diff = position - player->GetPosition();
+	glm::vec2 diff = position - player->getPosition();
 	double alfa = 90.0f;
 	if (diff.y != 0.0) {
 		alfa = glm::atan(diff.x / diff.y);
@@ -417,7 +418,7 @@ bool Soldier::playerInFieldOfview() {
 	switch(lastDirection){
 	case UP:
 		if (diff.y >= 0 and abs(alfa) <= maxang) {
-			while (p.y >= player->GetPosition().y) {
+			while (p.y >= player->getPosition().y) {
 				if (mapCollider(p, colision_size))
 					return false;
 				p -= inc;
@@ -427,7 +428,7 @@ bool Soldier::playerInFieldOfview() {
 		break;
 	case DOWN:
 		if (diff.y < 0 and abs(alfa) <= maxang) {
-			while (p.y <= player->GetPosition().y) {
+			while (p.y <= player->getPosition().y) {
 				if (mapCollider(p, colision_size))
 					return false;
 				p -= inc;
@@ -437,7 +438,7 @@ bool Soldier::playerInFieldOfview() {
 		break;
 	case LEFT:
 		if (diff.x >= 0 and (alfa >= 90 - maxang / 2 or alfa <= -90 + maxang / 2)) {
-			while (p.x >= player->GetPosition().x) {
+			while (p.x >= player->getPosition().x) {
 				if (mapCollider(p, colision_size))
 					return false;
 				p -= inc;
@@ -447,7 +448,7 @@ bool Soldier::playerInFieldOfview() {
 		break;
 	case RIGHT:
 		if (diff.x < 0 and (alfa >= 90 - maxang / 2 or alfa <= -90 + maxang / 2)) {
-			while (p.x <= player->GetPosition().x) {
+			while (p.x <= player->getPosition().x) {
 				if (mapCollider(p, colision_size))
 					return false;
 				p -= inc;

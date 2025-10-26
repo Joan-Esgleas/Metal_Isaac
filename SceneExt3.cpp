@@ -49,10 +49,12 @@ void SceneExt3::createSoldiersFromMap()
 	for (const auto& pos : enemyPositions)
 	{
 		Soldier* soldier = new Soldier();
-		soldier->init(texProgram, *player);
+		soldier->init(texProgram);
+		soldier->setObjective(*player);
 		soldier->setPosition(glm::vec2(pos.x * map->getTileSize(), pos.y * map->getTileSize()));
 		soldier->setTileMap(map);
 		soldiers.push_back(soldier);
+		player->setEnemy(*soldier);
 	}
 }
 
@@ -75,7 +77,7 @@ void SceneExt3::render()
 	texProgram.setUniform2f("texCoordDispl", 0.f, 0.f);
 	map->render();
 	for (auto soldier : soldiers) {
-		soldier->render(modelview);
+		soldier->render(modelview, texProgram);
 	}
 	player->render(modelview,texProgram);
 

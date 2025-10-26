@@ -11,7 +11,7 @@ void Game::init()
 	windowHeight = SCREEN_HEIGHT;
 	windowWidth = SCREEN_WIDTH;
 	player = new Player();
-	currentScene = new SceneLVL1();
+	currentScene = new SceneExt1();
 	currentScene->init(player);
 
 	if (Audio::Init()) {
@@ -84,7 +84,7 @@ void Game::changeScene(Scene* scene)
 
 void Game::buttonStart()
 {
-	changeScene(new SceneInt18(), glm::ivec2(250, 250));
+	changeScene(new SceneExt1(), glm::ivec2(250, 250));
 }
 void Game::buttonQuit()
 {

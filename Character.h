@@ -17,8 +17,8 @@ public:
 	virtual void setPosition(const glm::vec2& pos);
 	virtual void takeDamage(int damage);
 	virtual bool mapCollider(glm::vec2 pos, glm::vec2 size);
-	glm::vec2 GetPosition() { return position; }
-	glm::ivec2 GetColisionSize() { return colision_size; }
+	glm::vec2 getPosition() { return position; }
+	glm::ivec2 getColisionSize() { return colision_size; }
 	glm::ivec2 GetSpriteSize() { return sprite_size; }
 	int GetHealth() { return health; }
 protected:

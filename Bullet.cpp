@@ -68,8 +68,8 @@ void Bullet::setTarget(Character& target) {
 }
 
 bool Bullet::check_colision_target_left(Character& target) {
-	glm::ivec2 targetPos = target.GetPosition();
-	glm::ivec2 targetCol = target.GetColisionSize();
+	glm::ivec2 targetPos = target.getPosition();
+	glm::ivec2 targetCol = target.getColisionSize();
 
 	if (position.x <= targetPos.x + targetCol.x &&
 		position.x + colision_size.x >= targetPos.x &&
@@ -82,8 +82,8 @@ bool Bullet::check_colision_target_left(Character& target) {
 	return false;
 }
 bool Bullet::check_colision_target_right(Character& target) {
-	glm::ivec2 targetPos = target.GetPosition();
-	glm::ivec2 targetCol = target.GetColisionSize();
+	glm::ivec2 targetPos = target.getPosition();
+	glm::ivec2 targetCol = target.getColisionSize();
 
 
 	if (position.x <= targetPos.x + targetCol.x &&
@@ -97,8 +97,8 @@ bool Bullet::check_colision_target_right(Character& target) {
 	return false;
 }
 bool Bullet::check_colision_target_up(Character& target) {
-	glm::ivec2 targetPos = target.GetPosition();
-	glm::ivec2 targetCol = target.GetColisionSize();
+	glm::ivec2 targetPos = target.getPosition();
+	glm::ivec2 targetCol = target.getColisionSize();
 
 
 	if (position.x <= targetPos.x + targetCol.x &&
@@ -112,8 +112,8 @@ bool Bullet::check_colision_target_up(Character& target) {
 	return false;
 }
 bool Bullet::check_colision_target_down(Character& target) {
-	glm::ivec2 targetPos = target.GetPosition();
-	glm::ivec2 targetCol = target.GetColisionSize();
+	glm::ivec2 targetPos = target.getPosition();
+	glm::ivec2 targetCol = target.getColisionSize();
 
 
 	if (position.x <= targetPos.x + targetCol.x &&

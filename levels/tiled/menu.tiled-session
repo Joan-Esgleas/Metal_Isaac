@@ -3,9 +3,10 @@
         "height": 4300,
         "width": 2
     },
-    "activeFile": "",
+    "activeFile": "ui.tmx",
     "automapping.whileDrawing": false,
     "expandedProjectPaths": [
+        "."
     ],
     "file.lastUsedOpenFilter": "Todos los archivos (*)",
     "fileStates": {
@@ -123,7 +124,7 @@
         },
         "int18.tmx": {
             "scale": 2,
-            "selectedLayer": 0,
+            "selectedLayer": 1,
             "viewCenter": {
                 "x": 121.25,
                 "y": 89.75
@@ -217,6 +218,10 @@
                 "y": 183.94352414901797
             }
         },
+        "myInteriorMG.tsx": {
+            "scaleInDock": 2,
+            "scaleInEditor": 3
+        },
         "myJungle1.tsx": {
             "scaleInDock": 3,
             "scaleInEditor": 1
@@ -229,15 +234,15 @@
             "scaleInDock": 2
         },
         "myUI.tsx": {
-            "scaleInDock": 1,
+            "scaleInDock": 2,
             "scaleInEditor": 5.5
         },
         "ui.tmx": {
-            "scale": 2.7943359375,
+            "scale": 3,
             "selectedLayer": 0,
             "viewCenter": {
-                "x": 98.23443069825959,
-                "y": 140.99951072901376
+                "x": 119.16666666666664,
+                "y": 205.33333333333331
             }
         }
     },
@@ -254,21 +259,26 @@
     "map.tileWidth": 8,
     "map.width": 32,
     "openFiles": [
+        "menu.tmx",
+        "ui.tmx",
+        "myInteriorMG.tsx",
+        "int1.tmx",
+        "int18.tmx"
     ],
     "project": "menu.tiled-project",
     "recentFiles": [
+        "menu.tmx",
+        "int18.tmx",
+        "int1.tmx",
+        "myInteriorMG.tsx",
+        "ui.tmx",
         "int2.tmx",
         "int3.tmx",
         "int4.tmx",
         "int5.tmx",
         "int6.tmx",
         "int7.tmx",
-        "int8.tmx",
-        "int9.tmx",
-        "int10.tmx",
-        "int11.tmx",
-        "int12.tmx",
-        "int13.tmx"
+        "int8.tmx"
     ],
     "tileset.lastUsedFilter": "Todos los archivos (*)",
     "tileset.lastUsedFormat": "tsx",
