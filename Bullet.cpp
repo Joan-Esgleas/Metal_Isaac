@@ -42,7 +42,7 @@ void Bullet::update(int deltaTime)
 	}
 
 	for (auto t : targets) {
-		if (check_colision_target(*t)) {
+		if (t->GetHealth() >= 0 and check_colision_target(*t)) {
 			t->takeDamage(damage);
 			active = false;
 		}
