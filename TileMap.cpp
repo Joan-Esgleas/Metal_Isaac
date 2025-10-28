@@ -90,6 +90,20 @@ bool TileMap::loadLevel(const string& levelFile)
 				enemyPositions.push_back(glm::ivec2(i, j));
 				foreground[j * mapSize.x + i] = 0;
 			}
+			else if (!tileStr.empty() && tileStr[0] == 'E') {
+				std::string nextId;
+				size_t l = tileStr.find('(');
+				size_t r = tileStr.find(')');
+				if (l != std::string::npos && r != std::string::npos && r > l + 1) {
+					nextId = tileStr.substr(l + 1, r - l - 1);
+				}
+				else {
+					nextId = ""; 
+				}
+
+				exitTriggers.push_back({ nextId, { i, j } });
+				foreground[j * mapSize.x + i] = 0; 
+			}
 			else {
 				int tile = std::stoi(tileStr);
 				foreground[j * mapSize.x + i] = tile;
@@ -196,11 +210,11 @@ void TileMap::prepareArrays(ShaderProgram& program)
 bool TileMap::collisionMoveLeft(const glm::ivec2& pos, const glm::ivec2& size) const
 {
 	int x = pos.x / tileSize;
-	int y0 = (pos.y + size.y - 1) / tileSize;
-	int y1 = (pos.y + size.y * 2 - 1) / tileSize;
+	int y0 = (pos.y + size.y / 2) / tileSize;
+	int y1 = (pos.y + size.y - 1) / tileSize;
 
 	for (int y = y0; y <= y1; y++) {
-		if (x < 0 || x >= mapSize.x || y < 0 || y >= mapSize.y)
+		if (x < 0 || x > mapSize.x + 1 || y < 0 || y > mapSize.y - 6)
 			return true; // fuera del mapa = colisión
 		if (foreground[y * mapSize.x + x] != 0)
 			return true;
@@ -211,11 +225,11 @@ bool TileMap::collisionMoveLeft(const glm::ivec2& pos, const glm::ivec2& size) c
 bool TileMap::collisionMoveRight(const glm::ivec2& pos, const glm::ivec2& size) const
 {
 	int x = (pos.x + size.x - 1) / tileSize;
-	int y0 = (pos.y + size.y - 1) / tileSize;
-	int y1 = (pos.y + size.y * 2 - 1) / tileSize;
+	int y0 = (pos.y + size.y / 2) / tileSize;
+	int y1 = (pos.y + size.y - 1) / tileSize;
 
 	for (int y = y0; y <= y1; y++) {
-		if (x < 0 || x >= mapSize.x || y < 0 || y >= mapSize.y)
+		if (x < 0 || x > mapSize.x || y < 0 || y > mapSize.y - 6)
 			return true;
 		if (foreground[y * mapSize.x + x] != 0)
 			return true;
@@ -225,12 +239,12 @@ bool TileMap::collisionMoveRight(const glm::ivec2& pos, const glm::ivec2& size) 
 
 bool TileMap::collisionMoveUp(const glm::ivec2& pos, const glm::ivec2& size) const
 {
-	int y = (pos.y + size.y - 1) / tileSize;
+	int y = (pos.y + size.y/2) / tileSize;
 	int x0 = pos.x / tileSize;
 	int x1 = (pos.x + size.x - 1) / tileSize;
 
 	for (int x = x0; x <= x1; x++) {
-		if (x < 0 || x >= mapSize.x || y < 0 || y >= mapSize.y)
+		if (x < 0 || x > mapSize.x || y < 0 || y > mapSize.y - 6)
 			return true;
 		if (foreground[y * mapSize.x + x] != 0)
 			return true;
@@ -240,46 +254,15 @@ bool TileMap::collisionMoveUp(const glm::ivec2& pos, const glm::ivec2& size) con
 
 bool TileMap::collisionMoveDown(const glm::ivec2& pos, const glm::ivec2& size) const
 {
-	int y = (pos.y + size.y * 2 - 1) / tileSize;
+	int y = (pos.y + size.y - 1) / tileSize;
 	int x0 = pos.x / tileSize;
-	int x1 = (pos.x + size.x - 1) / tileSize;
+	int x1 = (pos.x + size.x / 2 - 1) / tileSize;
 
 	for (int x = x0; x <= x1; x++) {
-		if (x < 0 || x >= mapSize.x || y < 0 || y >= mapSize.y)
+		if (x < 0 || x > mapSize.x || y < 0 || y > mapSize.y - 6)
 			return true;
 		if (foreground[y * mapSize.x + x] != 0)
 			return true;
 	}
 	return false;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

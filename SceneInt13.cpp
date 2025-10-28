@@ -58,6 +58,27 @@ void SceneInt13::createSoldiersFromMap()
 	}
 }
 
+void SceneInt13::checkExitPoints()
+{
+	std::vector<std::pair<std::string, std::pair<int, int>>> exitPositions = map->getExitPositions();
+	for (const auto& point : exitPositions)
+	{
+		std::string name = point.first;
+		int eX = point.second.first;
+		int eY = point.second.second;
+		int pX = player->getPosition().x / map->getTileSize();
+		int pY = player->getPosition().y / map->getTileSize();
+
+		std::cout << eX << eY << pX << pY << endl;
+
+		if (eX / 2 == pX / 2 && eY / 2 == pY / 2)
+		{
+			if (name == "ext1") Game::instance().changeScene(new SceneExt1(), glm::ivec2(30 * map->getTileSize(), player->getPosition().y));
+			if (name == "ext3") Game::instance().changeScene(new SceneExt3(), glm::ivec2(player->getPosition().x, 2 * map->getTileSize()));
+		}
+	}
+}
+
 void SceneInt13::update(int deltaTime)
 {
 	currentTime += deltaTime;

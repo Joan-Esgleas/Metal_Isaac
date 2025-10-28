@@ -57,6 +57,28 @@ void SceneExt5::createSoldiersFromMap()
 		player->setEnemy(*soldier);
 	}
 }
+void SceneExt5::checkExitPoints()
+{
+	std::vector<std::pair<std::string, std::pair<int, int>>> exitPositions = map->getExitPositions();
+	for (const auto& point : exitPositions)
+	{
+		std::string name = point.first;
+		int eX = point.second.first;
+		int eY = point.second.second;
+		int pX = player->getPosition().x / map->getTileSize();
+		int pY = player->getPosition().y / map->getTileSize();
+
+		std::cout << eX << eY << pX << pY << endl;
+
+		if (eX / 2 == pX / 2 && eY / 2 == pY / 2)
+		{
+			if (name == "ext6") Game::instance().changeScene(new SceneExt6(), glm::ivec2(29 * map->getTileSize(), player->getPosition().y));
+			if (name == "ext4") Game::instance().changeScene(new SceneExt4(), glm::ivec2(player->getPosition().x, 22 * map->getTileSize())); 
+			if (name == "ext5E") Game::instance().changeScene(new SceneExt5(), glm::ivec2(30 * map->getTileSize(), 10 * map->getTileSize()));
+			if (name == "ext5S") Game::instance().changeScene(new SceneExt5(), glm::ivec2(11 * map->getTileSize(), 22 * map->getTileSize()));
+		}
+	}
+}
 
 void SceneExt5::update(int deltaTime)
 {
@@ -66,6 +88,7 @@ void SceneExt5::update(int deltaTime)
 	for (auto soldier : soldiers) {
 		soldier->update(deltaTime);
 	}
+	checkExitPoints();
 }
 
 void SceneExt5::render()

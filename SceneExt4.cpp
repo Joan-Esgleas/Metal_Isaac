@@ -57,6 +57,26 @@ void SceneExt4::createSoldiersFromMap()
 		player->setEnemy(*soldier);
 	}
 }
+void SceneExt4::checkExitPoints()
+{
+	std::vector<std::pair<std::string, std::pair<int, int>>> exitPositions = map->getExitPositions();
+	for (const auto& point : exitPositions)
+	{
+		std::string name = point.first;
+		int eX = point.second.first;
+		int eY = point.second.second;
+		int pX = player->getPosition().x / map->getTileSize();
+		int pY = player->getPosition().y / map->getTileSize();
+
+		std::cout << eX << eY << pX << pY << endl;
+
+		if (eX / 2 == pX / 2 && eY / 2 == pY / 2)
+		{
+			if (name == "ext3") Game::instance().changeScene(new SceneExt3(), glm::ivec2(player->getPosition().x, 22 * map->getTileSize()));
+			if (name == "ext5") Game::instance().changeScene(new SceneExt5(), glm::ivec2(player->getPosition().x, 2 * map->getTileSize()));
+		}
+	}
+}
 
 void SceneExt4::update(int deltaTime)
 {
@@ -66,6 +86,7 @@ void SceneExt4::update(int deltaTime)
 	for (auto soldier : soldiers) {
 		soldier->update(deltaTime);
 	}
+	checkExitPoints();
 }
 
 void SceneExt4::render()

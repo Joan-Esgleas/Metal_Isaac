@@ -36,6 +36,8 @@ public:
 	bool collisionMoveUp(const glm::ivec2& pos, const glm::ivec2& size) const;
 	bool collisionMoveDown(const glm::ivec2& pos, const glm::ivec2& size) const;
 	std::vector<glm::ivec2> getEnemyPositions() const { return enemyPositions; }
+	std::vector<std::pair<std::string, std::pair<int, int>>> getExitPositions() const {return exitTriggers;}
+
 
 private:
 	bool loadLevel(const string& levelFile);
@@ -53,6 +55,7 @@ private:
 	int* foreground;
 	int* background;
 	std::vector<glm::ivec2> enemyPositions;
+	std::vector<std::pair<std::string, std::pair<int, int>>> exitTriggers;
 
 };
 

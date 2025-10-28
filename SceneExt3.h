@@ -14,6 +14,7 @@ public:
 
 protected:
 	void createSoldiersFromMap();
+	void checkExitPoints();
 
 protected:
 	TileMap* map;
