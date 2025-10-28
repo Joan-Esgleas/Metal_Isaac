@@ -73,8 +73,8 @@ void SceneInt07::checkExitPoints()
 
 		if (eX / 2 == pX / 2 && eY / 2 == pY / 2)
 		{
-			if (name == "ext1") Game::instance().changeScene(new SceneExt1(), glm::ivec2(30 * map->getTileSize(), player->getPosition().y));
-			if (name == "ext3") Game::instance().changeScene(new SceneExt3(), glm::ivec2(player->getPosition().x, 2 * map->getTileSize()));
+			if (name == "int08") Game::instance().changeScene(new SceneInt08(), glm::ivec2(player->getPosition().x, 22 * map->getTileSize()));
+			if (name == "int06") Game::instance().changeScene(new SceneInt06(), glm::ivec2(player->getPosition().x, 2 * map->getTileSize()));
 		}
 	}
 }
@@ -87,6 +87,7 @@ void SceneInt07::update(int deltaTime)
 	for (auto soldier : soldiers) {
 		soldier->update(deltaTime);
 	}
+	checkExitPoints();
 }
 
 void SceneInt07::render()

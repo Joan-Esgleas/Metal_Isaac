@@ -31,7 +31,7 @@ SceneInt05::~SceneInt05()
 void SceneInt05::init(Player* player)
 {
 	initShaders();
-	map = TileMap::createTileMap("levels/ext05.txt", texProgram);
+	map = TileMap::createTileMap("levels/int05.txt", texProgram);
 	ui = UI::createUI("levels/menuLVL.txt", texProgram);
 	this->player = player;
 	this->player->init(texProgram);
@@ -73,8 +73,9 @@ void SceneInt05::checkExitPoints()
 
 		if (eX / 2 == pX / 2 && eY / 2 == pY / 2)
 		{
-			if (name == "ext1") Game::instance().changeScene(new SceneExt1(), glm::ivec2(30 * map->getTileSize(), player->getPosition().y));
-			if (name == "ext3") Game::instance().changeScene(new SceneExt3(), glm::ivec2(player->getPosition().x, 2 * map->getTileSize()));
+			if (name == "int04") Game::instance().changeScene(new SceneInt04(), glm::ivec2(2 * map->getTileSize(), player->getPosition().y));
+			if (name == "int02") Game::instance().changeScene(new SceneInt02(), glm::ivec2(player->getPosition().x, 2 * map->getTileSize()));
+			if (name == "int06") Game::instance().changeScene(new SceneInt06(), glm::ivec2(30 * map->getTileSize(), player->getPosition().y));
 		}
 	}
 }
@@ -87,6 +88,7 @@ void SceneInt05::update(int deltaTime)
 	for (auto soldier : soldiers) {
 		soldier->update(deltaTime);
 	}
+	checkExitPoints();
 }
 
 void SceneInt05::render()
