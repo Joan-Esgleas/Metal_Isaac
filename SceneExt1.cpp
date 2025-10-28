@@ -41,7 +41,7 @@ void SceneExt1::init(Player* player)
 	createSoldiersFromMap();
 	projection = glm::ortho(0.f, float(SCREEN_WIDTH), float(SCREEN_HEIGHT), 0.f);
 	currentTime = 0.0f;
-
+	/*
     pickup.init(glm::vec2(4 * map->getTileSize(), 15 * map->getTileSize()), 
                 "images/collectibles_045_yumheart.png", 
                 glm::vec2(16, 16), 
@@ -49,7 +49,7 @@ void SceneExt1::init(Player* player)
                 player, 
                 &Player::GetGun,
                 texProgram);
-
+				*/
 }
 
 void SceneExt1::createSoldiersFromMap()
@@ -104,7 +104,7 @@ void SceneExt1::update(int deltaTime)
 	}
 
 	// Update the PickUp object
-    pickup.update(deltaTime);
+    //pickup.update(deltaTime);
 	checkExitPoints();
 }
 
@@ -121,7 +121,7 @@ void SceneExt1::render()
 	}
 
 	// Render the PickUp object
-	pickup.render(modelview, texProgram);
+	//pickup.render(modelview, texProgram);
 
 	player->render(modelview,texProgram);
 	texProgram.use();

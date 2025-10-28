@@ -14,7 +14,7 @@
 #define PLAYER_COLISION_SIZE_X 16
 #define PLAYER_COLISION_SIZE_Y 16
 
-#define PLAYER_SPEED 4
+#define PLAYER_SPEED 10
 
 
 // Player is basically a Sprite that represents the player. As such it has
