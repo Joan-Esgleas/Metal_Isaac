@@ -8,6 +8,14 @@
 #include "Fist.h"
 #include "Gun.h"
 
+#define PLAYER_SPRITE_SIZE_X 32
+#define PLAYER_SPRITE_SIZE_Y 32
+
+#define PLAYER_COLISION_SIZE_X 16
+#define PLAYER_COLISION_SIZE_Y 16
+
+#define PLAYER_SPEED 10
+
 
 // Player is basically a Sprite that represents the player. As such it has
 // all properties it needs to track its movement, jumping, and collisions.
@@ -23,7 +31,6 @@ public:
 	void GetGun();
 	void heal();
 	
-
 	void setEnemy(Character& enemy);
 	void changeWeapon(Weapon& new_weapon);
 	void takeDamage(int damage) override;

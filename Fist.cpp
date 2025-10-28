@@ -130,8 +130,8 @@ void Fist::update(int deltaTime) {
 }
 
 bool Fist::check_colision_target_left(Character& target) {
-	glm::vec2 targetPos = target.GetPosition();
-	glm::vec2 targetCol = target.GetColisionSize();
+	glm::vec2 targetPos = target.getPosition();
+	glm::vec2 targetCol = target.getColisionSize();
 
 	if (sprite->getPosition().x <= targetPos.x + targetCol.x &&
 		sprite->getPosition().x + collision_size.x >= targetPos.x &&
@@ -144,8 +144,8 @@ bool Fist::check_colision_target_left(Character& target) {
 	return false;
 }
 bool Fist::check_colision_target_right(Character& target) {
-	glm::vec2 targetPos = target.GetPosition();
-	glm::vec2 targetCol = target.GetColisionSize();
+	glm::vec2 targetPos = target.getPosition();
+	glm::vec2 targetCol = target.getColisionSize();
 
 	if (sprite->getPosition().x <= targetPos.x + targetCol.x &&
 		sprite->getPosition().x + collision_size.x >= targetPos.x &&
@@ -158,8 +158,8 @@ bool Fist::check_colision_target_right(Character& target) {
 	return false;
 }
 bool Fist::check_colision_target_up(Character& target) {
-	glm::vec2 targetPos = target.GetPosition();
-	glm::vec2 targetCol = target.GetColisionSize();
+	glm::vec2 targetPos = target.getPosition();
+	glm::vec2 targetCol = target.getColisionSize();
 
 	if (sprite->getPosition().x <= targetPos.x + targetCol.x &&
 		sprite->getPosition().x + collision_size.x >= targetPos.x &&
@@ -172,8 +172,8 @@ bool Fist::check_colision_target_up(Character& target) {
 	return false;
 }
 bool Fist::check_colision_target_down(Character& target) {
-	glm::vec2 targetPos = target.GetPosition();
-	glm::vec2 targetCol = target.GetColisionSize();
+	glm::vec2 targetPos = target.getPosition();
+	glm::vec2 targetCol = target.getColisionSize();
 
 	if (sprite->getPosition().x <= targetPos.x + targetCol.x &&
 		sprite->getPosition().x + collision_size.x >= targetPos.x &&

@@ -19,7 +19,7 @@ public:
 	bool isActive() { return active; };
 	void setPosition(glm::vec2 pos) { position = pos; };
 	void setDirection(glm::vec2 dir) { direction = dir; };
-	glm::ivec2 GetPosition() { return position; };
+	glm::ivec2 getPosition() { return position; };
 
 
 private:

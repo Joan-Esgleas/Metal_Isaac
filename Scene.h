@@ -4,17 +4,18 @@
 
 #include <glm/glm.hpp>
 #include <vector>
+#include <utility> 
+#include <functional>
 #include "ShaderProgram.h"
 #include "TileMap.h"
 #include "Player.h"
 #include "Soldier.h"
 #include "UI.h"
 
-
-
 // Scene contains all the entities of our game.
 // It is responsible for updating and render them.
-
+#define MAP_W_TILES 32
+#define MAP_H_TILES 24
 
 class Scene
 {
