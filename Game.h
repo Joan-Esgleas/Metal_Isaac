@@ -4,6 +4,7 @@
 
 #include <GLFW/glfw3.h>
 #include "SceneMenuIni.h"
+#include "SceneMenuEnd.h"
 
 #include "SceneExt1.h"
 #include "SceneExt2.h"
