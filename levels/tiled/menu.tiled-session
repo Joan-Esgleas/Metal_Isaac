@@ -59,11 +59,11 @@
             }
         },
         "int10.tmx": {
-            "scale": 2,
+            "scale": 3,
             "selectedLayer": 0,
             "viewCenter": {
-                "x": 221.75,
-                "y": 71.75
+                "x": 76.5,
+                "y": 102.33333333333334
             }
         },
         "int11.tmx": {
@@ -123,11 +123,11 @@
             }
         },
         "int18.tmx": {
-            "scale": 2,
+            "scale": 4,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 0,
-                "y": 576.25
+                "x": 129.875,
+                "y": 108.25
             }
         },
         "int2.tmx": {
@@ -147,11 +147,11 @@
             }
         },
         "int4.tmx": {
-            "scale": 1,
+            "scale": 4,
             "selectedLayer": 0,
             "viewCenter": {
-                "x": -289.5,
-                "y": 263.5
+                "x": 80.375,
+                "y": -351.75
             }
         },
         "int5.tmx": {
@@ -242,7 +242,7 @@
             "selectedLayer": 0,
             "viewCenter": {
                 "x": 119.16666666666664,
-                "y": 205.33333333333331
+                "y": 124.66666666666664
             }
         }
     },
