@@ -17,6 +17,11 @@
 #define MAP_W_TILES 32
 #define MAP_H_TILES 24
 
+#define SPAWN_L 1
+#define SPAWN_R 30
+#define SPAWN_U 1
+#define SPAWN_D 21
+
 class Scene
 {
 

@@ -76,12 +76,12 @@ void SceneExt1::checkExitPoints()
 		std::string name = point.first;
 		int eX = point.second.first;
 		int eY = point.second.second;
-		int pX = player->getPosition().x / map->getTileSize();
-		int pY = player->getPosition().y / map->getTileSize();
+		int pX = (int)(player->getPosition().x + 15) / map->getTileSize();
+		int pY = (int)(player->getPosition().y + 23)/ map->getTileSize();
 
-		std::cout << eX << eY << pX << pY << endl;
+		//std::cout << eX << eY << pX << pY << endl;
 		
-		if (eX/2 == pX/2 && eY/2 == pY/2)
+		if (eX == pX && eY == pY)
 		{
 			if(name=="ext2") Game::instance().changeScene(new SceneExt2(), glm::ivec2(2*map->getTileSize(), player->getPosition().y));
 		}

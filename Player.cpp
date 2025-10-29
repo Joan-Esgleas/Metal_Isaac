@@ -66,16 +66,21 @@ void Player::update(int deltaTime)
 	}
 	else if (Game::instance().getKey(GLFW_KEY_G)) //Godmode
 	{
+		//if (godmode) godmode = false;
+		//else godmode  true;
 	}
 	else if (Game::instance().getKey(GLFW_KEY_H)) //Curar toda la vida
 	{
+		//Player health = 100
 	}
 	else if (Game::instance().getKey(GLFW_KEY_I)) //Obtener todos los items
 	{
+		//Obtener todos los objetos
+		//GetGun();
 	}
 	else if (Game::instance().getKey(GLFW_KEY_K)) //Teleport primera pantalla interior
 	{
-		Game::instance().changeScene(new SceneInt01(), glm::ivec2(player->getPosition().x, 20 * map->getTileSize()));
+		Game::instance().changeScene(new SceneInt01(), glm::ivec2(13 * map->getTileSize(), 20 * map->getTileSize()));
 	}
 	else if (Game::instance().getKey(GLFW_KEY_B)) //Teleport pantalla boss
 	{

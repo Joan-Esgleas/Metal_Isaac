@@ -65,16 +65,16 @@ void SceneInt01::checkExitPoints()
 		std::string name = point.first;
 		int eX = point.second.first;
 		int eY = point.second.second;
-		int pX = player->getPosition().x / map->getTileSize();
-		int pY = player->getPosition().y / map->getTileSize();
+		int pX = (int)(player->getPosition().x + 15) / map->getTileSize();
+		int pY = (int)(player->getPosition().y + 23) / map->getTileSize();
 
-		std::cout << eX << eY << pX << pY << endl;
+		//std::cout << eX << eY << pX << pY << endl;
 
-		if (eX / 2 == pX / 2 && eY / 2 == pY / 2)
+		if (eX == pX && eY == pY)
 		{
 			if (name == "ext6") Game::instance().changeScene(new SceneExt6(), glm::ivec2(player->getPosition().x, 5 * map->getTileSize()));
-			if (name == "int04") Game::instance().changeScene(new SceneInt04(), glm::ivec2(player->getPosition().x, 22 * map->getTileSize()));
-			if (name == "int02") Game::instance().changeScene(new SceneInt02(), glm::ivec2(30 * map->getTileSize(), player->getPosition().y));
+			if (name == "int04") Game::instance().changeScene(new SceneInt04(), glm::ivec2(player->getPosition().x, SPAWN_D * map->getTileSize()));
+			if (name == "int02") Game::instance().changeScene(new SceneInt02(), glm::ivec2(SPAWN_R * map->getTileSize(), player->getPosition().y));
 		}
 	}
 }
