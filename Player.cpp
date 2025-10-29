@@ -80,7 +80,7 @@ void Player::update(int deltaTime)
 	}
 	else if (Game::instance().getKey(GLFW_KEY_K)) //Teleport primera pantalla interior
 	{
-		Game::instance().changeScene(new SceneInt01(), glm::ivec2(13 * map->getTileSize(), 20 * map->getTileSize()));
+		Game::instance().changeScene(new SceneInt09(), glm::ivec2(13 * map->getTileSize(), 20 * map->getTileSize()));
 	}
 	else if (Game::instance().getKey(GLFW_KEY_B)) //Teleport pantalla boss
 	{

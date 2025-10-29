@@ -60,21 +60,28 @@ void SceneInt16::createSoldiersFromMap()
 
 void SceneInt16::checkExitPoints()
 {
+	int px = (int)(player->getPosition().x + 15);
+	int py = (int)(player->getPosition().y + 23);
 	std::vector<std::pair<std::string, std::pair<int, int>>> exitPositions = map->getExitPositions();
 	for (const auto& point : exitPositions)
 	{
 		std::string name = point.first;
 		int eX = point.second.first;
 		int eY = point.second.second;
-		int pX = (int)(player->getPosition().x + 15) / map->getTileSize();
-		int pY = (int)(player->getPosition().y + 23) / map->getTileSize();
 
 		//std::cout << eX << eY << pX << pY << endl;
 
-		if (eX == pX && eY == pY)
+		for (int dy = 0; dy < 2; ++dy)
 		{
-			if (name == "ext1") Game::instance().changeScene(new SceneExt1(), glm::ivec2(30 * map->getTileSize(), player->getPosition().y));
-			if (name == "ext3") Game::instance().changeScene(new SceneExt3(), glm::ivec2(player->getPosition().x, 2 * map->getTileSize()));
+			for (int dx = 0; dx < 2; ++dx)
+			{
+				int pX = int((px + dx) / map->getTileSize());
+				int pY = int((py + dy) / map->getTileSize());
+				if (eX == pX && eY == pY)
+				{
+					if (name == "int08") Game::instance().changeScene(new SceneInt08(), glm::ivec2(13 * map->getTileSize(), (SPAWN_U + 4) * map->getTileSize()));
+				}
+			}
 		}
 	}
 }
@@ -87,6 +94,7 @@ void SceneInt16::update(int deltaTime)
 	for (auto soldier : soldiers) {
 		soldier->update(deltaTime);
 	}
+	checkExitPoints();
 }
 
 void SceneInt16::render()

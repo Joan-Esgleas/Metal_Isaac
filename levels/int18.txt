@@ -1,4 +1,4 @@
-E(int08)TILEMAP
+TILEMAP
 32 30 							-- Size of tile map in tiles
 16 16 							-- Tile size & block size
 images/myInteriorMG.png 	-- Tilesheet

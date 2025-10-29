@@ -31,7 +31,7 @@ SceneExt1::~SceneExt1()
 void SceneExt1::init(Player* player)
 {
 	initShaders();
-	map = TileMap::createTileMap("levels/ext01.txt", texProgram);
+	map = TileMap::createTileMap("levels/ext03.txt", texProgram);
 	ui = UI::createUI("levels/menuLVL.txt", texProgram);
 	this->player = player;
 	this->player->init(texProgram);
@@ -70,20 +70,29 @@ void SceneExt1::createSoldiersFromMap()
 
 void SceneExt1::checkExitPoints()
 {
+	int px = (int)(player->getPosition().x + 15);
+	int py = (int)(player->getPosition().y + 23);
 	std::vector<std::pair<std::string, std::pair<int, int>>> exitPositions = map->getExitPositions();
 	for (const auto& point : exitPositions)
 	{
 		std::string name = point.first;
 		int eX = point.second.first;
 		int eY = point.second.second;
-		int pX = (int)(player->getPosition().x + 15) / map->getTileSize();
-		int pY = (int)(player->getPosition().y + 23)/ map->getTileSize();
 
 		//std::cout << eX << eY << pX << pY << endl;
-		
-		if (eX == pX && eY == pY)
+
+		for (int dy = 0; dy < 2; ++dy)
 		{
-			if(name=="ext2") Game::instance().changeScene(new SceneExt2(), glm::ivec2(2*map->getTileSize(), player->getPosition().y));
+			for (int dx = 0; dx < 2; ++dx)
+			{
+				int pX = int((px + dx) / map->getTileSize());
+				int pY = int((py + dy) / map->getTileSize());
+
+				if (pX == eX && pY == eY)
+				{
+					if (name == "ext2") Game::instance().changeScene(new SceneExt2(),glm::ivec2(SPAWN_L * map->getTileSize(), player->getPosition().y));
+				}
+			}
 		}
 	}
 }
