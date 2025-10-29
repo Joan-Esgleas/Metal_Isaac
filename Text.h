@@ -71,6 +71,7 @@ private:
 	static FT_Library library;
 	string text_content;
 	bool esVida = false;
+	bool esObjeto = false;
 };
 
 
