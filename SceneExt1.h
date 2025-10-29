@@ -5,6 +5,9 @@
 #include "Bullet.h"
 #include "PickUp.h"
 #include "list"
+#include "Boss.h"
+
+class Dog; // forward declaration
 
 class SceneExt1 : public Scene
 {
@@ -17,15 +20,18 @@ public:
 
 protected:
 	void createSoldiersFromMap();
+	void createDogsFromMap();
 	void checkExitPoints();
 
 protected:
 	TileMap* map;
 	UI* ui;
 	Player* player;
+	Boss* boss;
 	PickUp pickup;
 
 	std::list<Soldier*> soldiers;
+	std::list<Dog*> dogs;
 };
 #endif
 

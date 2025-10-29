@@ -37,6 +37,7 @@ public:
 	bool collisionMoveDown(const glm::ivec2& pos, const glm::ivec2& size) const;
 	std::vector<glm::ivec2> getEnemyPositions() const { return enemyPositions; }
 	std::vector<std::pair<std::string, std::pair<int, int>>> getExitPositions() const {return exitTriggers;}
+	std::vector<glm::ivec2> getDogPositions() const { return dogPositions; }
 
 
 private:
@@ -56,10 +57,12 @@ private:
 	int* background;
 	std::vector<glm::ivec2> enemyPositions;
 	std::vector<std::pair<std::string, std::pair<int, int>>> exitTriggers;
+	std::vector<glm::ivec2> dogPositions;
 
 };
 
 
 #endif // _TILE_MAP_INCLUDE
+
 
 

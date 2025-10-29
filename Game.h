@@ -65,6 +65,7 @@ public:
 	void mousePress(int button);
 	void mouseRelease(int button);
 	void resize(int width, int height);
+	void reset();
 
 	void changeScene(Scene* scene, glm::ivec2 posPlayer);
 	void changeScene(Scene* scene);

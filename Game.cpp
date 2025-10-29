@@ -7,7 +7,7 @@
 void Game::init()
 {
 	bPlay = true;
-	glClearColor(0.3f, 0.3f, 0.3f, 1.0f);
+	glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
 	windowHeight = SCREEN_HEIGHT;
 	windowWidth = SCREEN_WIDTH;
 	player = new Player();
@@ -15,7 +15,7 @@ void Game::init()
 	currentScene->init(player);
 
 	if (Audio::Init()) {
-		Audio::PlayMusic("audio/the_cellar_layer.mp3", 0.2f, true);
+		Audio::PlayMusic("audio/the_calm.mp3", 0.2f, true);
 	}
 }
 
@@ -89,4 +89,12 @@ void Game::buttonStart()
 void Game::buttonQuit()
 {
 	bPlay = false;
+}
+
+void Game::reset()
+{
+	glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+	player = new Player();
+	currentScene = new SceneMenuIni();
+	currentScene->init(player);
 }

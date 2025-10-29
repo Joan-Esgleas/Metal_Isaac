@@ -29,13 +29,23 @@ public:
 	void update(int deltaTime) override;
 	void render(glm::mat4 modelview, ShaderProgram& shaderProgram) override;
 	void GetGun();
+	void GetRations();
 	void heal();
 	
 	void setEnemy(Character& enemy);
 	void changeWeapon(Weapon& new_weapon);
 	void takeDamage(int damage) override;
+	void takeDamage() { takeDamage(10); };
+	string GetItem() { return currentItem; }
 
 private:
+	enum class Facing { Left, Right, Up, Down };
+	void applyFacingAnimation();
+	Facing facing;
+	bool isMoving = false;
+
+	void EquipGun();
+	void EquipFist();
 
 	std::vector<Character*> enemies;
 	Weapon* currentWeapon;
@@ -44,10 +54,22 @@ private:
 	bool invincible = false;
 	int invincibleTimer =0;
 	int invincibleDuration =100;
+	bool hasGun = false;
+	bool hasRations = false;
+	string currentItem;
+	int healTimer = 0;
+	int healDuration = 500;
+	bool godMode = false;
 };
 
 
 #endif // _PLAYER_INCLUDE
+
+
+
+
+
+
 
 
 
