@@ -46,7 +46,7 @@ void Player::update(int deltaTime)
 	}
 	color = invincible ? glm::fvec4(1.0f,0.0f,0.0f,1.0f) : glm::fvec4(1.0f,1.0f,1.0f,1.0f);
 
-	if (Game::instance().getKey(GLFW_KEY_Z))
+	if (Game::instance().getKey(GLFW_KEY_Z)) //Ataque puño
 	{
 		if (currentWeapon->can_attack()) {
 			currentWeapon->setTileMap(map);
@@ -57,6 +57,29 @@ void Player::update(int deltaTime)
 			}
 
 		}
+	}
+	else if (Game::instance().getKey(GLFW_KEY_X)) //Usar objeto equipado
+	{
+	}
+	else if (Game::instance().getKey(GLFW_KEY_C)) //Cambiar objeto equipado
+	{
+	}
+	else if (Game::instance().getKey(GLFW_KEY_G)) //Godmode
+	{
+	}
+	else if (Game::instance().getKey(GLFW_KEY_H)) //Curar toda la vida
+	{
+	}
+	else if (Game::instance().getKey(GLFW_KEY_I)) //Obtener todos los items
+	{
+	}
+	else if (Game::instance().getKey(GLFW_KEY_K)) //Teleport primera pantalla interior
+	{
+		Game::instance().changeScene(new SceneInt01(), glm::ivec2(player->getPosition().x, 20 * map->getTileSize()));
+	}
+	else if (Game::instance().getKey(GLFW_KEY_B)) //Teleport pantalla boss
+	{
+		Game::instance().changeScene(new SceneInt18(), glm::ivec2(13 * map->getTileSize(), 20 * map->getTileSize()));
 	}
 	else if(Game::instance().getKey(GLFW_KEY_LEFT) || Game::instance().getKey(GLFW_KEY_A))
 	{
