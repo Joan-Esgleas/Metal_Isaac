@@ -91,7 +91,7 @@ bool TileMap::loadLevel(const string& levelFile)
 				enemyPositions.push_back(glm::ivec2(i, j));
 				foreground[j * mapSize.x + i] =0;
 			}
-			else if (tileStr == "P") {
+			else if (tileStr == "D") {
 				dogPositions.push_back(glm::ivec2(i, j));
 				foreground[j * mapSize.x + i] =0;
 			}

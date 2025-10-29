@@ -178,8 +178,13 @@ void Player::update(int deltaTime)
 		Game::instance().keyReleased(GLFW_KEY_I);
 	}
 	if (Game::instance().getKey(GLFW_KEY_K)) {
-		Game::instance().reset();
+		//Game::instance().reset();
+		Game::instance().changeScene(new SceneInt01(), glm::ivec2(13 * map->getTileSize(), 20 * map->getTileSize()));
 		Game::instance().keyReleased(GLFW_KEY_K);
+	}
+	if (Game::instance().getKey(GLFW_KEY_B)) {
+		Game::instance().changeScene(new SceneInt18(), glm::ivec2(13 * map->getTileSize(), 20 * map->getTileSize()));
+		Game::instance().keyReleased(GLFW_KEY_B);
 	}
 	sprite->update(deltaTime);
 	gun->update(deltaTime);

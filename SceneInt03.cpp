@@ -9,7 +9,9 @@ SceneInt03::SceneInt03() : Scene()
 	map = NULL;
 	player = NULL;
 	ui = NULL;
+	boss = NULL;
 	soldiers.clear();
+	dogs.clear();
 }
 
 SceneInt03::~SceneInt03() 
@@ -20,12 +22,19 @@ SceneInt03::~SceneInt03()
 		delete player;
 	if (ui != NULL)
 		delete ui;
+	if (boss != NULL)
+		delete boss;
 
 	for (auto soldier : soldiers) {
 		if (soldier != NULL)
 			delete soldier;
 	}
 	soldiers.clear();
+	for (auto dog : dogs) {
+		if (dog != NULL)
+			delete dog;
+	}
+	dogs.clear();
 }
 
 void SceneInt03::init(Player* player)
@@ -91,8 +100,23 @@ void SceneInt03::update(int deltaTime)
 	currentTime += deltaTime;
 	player->update(deltaTime);
 
-	for (auto soldier : soldiers) {
-		soldier->update(deltaTime);
+	for (auto it = soldiers.begin(); it != soldiers.end(); ) {
+		if ((*it)->GetHealth() <= 0) {
+			it = soldiers.erase(it);
+		}
+		else {
+			(*it)->update(deltaTime);
+			++it;
+		}
+	}
+	for (auto it = dogs.begin(); it != dogs.end(); ) {
+		if ((*it)->GetHealth() <= 0) {
+			it = dogs.erase(it);
+		}
+		else {
+			(*it)->update(deltaTime);
+			++it;
+		}
 	}
 	checkExitPoints();
 }
@@ -108,8 +132,14 @@ void SceneInt03::render()
 	for (auto soldier : soldiers) {
 		soldier->render(modelview, texProgram);
 	}
-	player->render(modelview,texProgram);
+	for (auto dog : dogs) {
+		dog->render(modelview, texProgram);
+	}
 
+	// Render the PickUp object
+	//pickup.render(modelview, texProgram);
+
+	player->render(modelview, texProgram);
 	texProgram.use();
 	texProgram.setUniformMatrix4f("projection", projection);
 	texProgram.setUniform4f("color", 1.0f, 1.0f, 1.0f, 1.0f);

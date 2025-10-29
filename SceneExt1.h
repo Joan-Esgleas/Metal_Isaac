@@ -2,12 +2,6 @@
 #define _SCENEEXT1_INCLUDE
 
 #include "Scene.h"
-#include "Bullet.h"
-#include "PickUp.h"
-#include "list"
-#include "Boss.h"
-
-class Dog; // forward declaration
 
 class SceneExt1 : public Scene
 {

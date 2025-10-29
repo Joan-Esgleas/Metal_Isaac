@@ -8,9 +8,14 @@
 #include <functional>
 #include "ShaderProgram.h"
 #include "TileMap.h"
+#include "UI.h"
 #include "Player.h"
 #include "Soldier.h"
-#include "UI.h"
+#include "Dog.h"
+#include "Boss.h"
+#include "Bullet.h"
+#include "PickUp.h"
+#include "list"
 
 // Scene contains all the entities of our game.
 // It is responsible for updating and render them.

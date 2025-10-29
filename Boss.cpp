@@ -22,7 +22,7 @@ Boss::~Boss()
 
 void Boss::init(ShaderProgram& shaderProgram)
 {
- sprite_size = glm::ivec2(50,50);
+ sprite_size = glm::ivec2(48,48);
  colision_size = glm::ivec2(32,32);
 
  movement_speed =1.0f;
@@ -44,7 +44,7 @@ void Boss::init(ShaderProgram& shaderProgram)
 
  boms.clear();
 
- spritesheet.loadFromFile("images/Boss.png", TEXTURE_PIXEL_FORMAT_RGBA);
+ spritesheet.loadFromFile("images/myBoss.png", TEXTURE_PIXEL_FORMAT_RGBA);
  sprite = Sprite::createSprite(glm::ivec2(sprite_size.x, sprite_size.y), glm::vec2(0.25f,0.25f), &spritesheet, &shaderProgram);
  sprite->setNumberAnimations(12);
 

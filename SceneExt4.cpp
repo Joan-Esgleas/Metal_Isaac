@@ -9,7 +9,9 @@ SceneExt4::SceneExt4() : Scene()
 	map = NULL;
 	player = NULL;
 	ui = NULL;
+	boss = NULL;
 	soldiers.clear();
+	dogs.clear();
 }
 
 SceneExt4::~SceneExt4() 
@@ -20,12 +22,19 @@ SceneExt4::~SceneExt4()
 		delete player;
 	if (ui != NULL)
 		delete ui;
+	if (boss != NULL)
+		delete boss;
 
 	for (auto soldier : soldiers) {
 		if (soldier != NULL)
 			delete soldier;
 	}
 	soldiers.clear();
+	for (auto dog : dogs) {
+		if (dog != NULL)
+			delete dog;
+	}
+	dogs.clear();
 }
 
 void SceneExt4::init(Player* player)
@@ -38,6 +47,7 @@ void SceneExt4::init(Player* player)
 	this->player->setPosition(glm::vec2(10 * map->getTileSize(), 10 * map->getTileSize()));
 	this->player->setTileMap(map);
 	createSoldiersFromMap();
+	createDogsFromMap();
 	projection = glm::ortho(0.f, float(SCREEN_WIDTH), float(SCREEN_HEIGHT), 0.f);
 	currentTime = 0.0f;
 }
@@ -57,6 +67,22 @@ void SceneExt4::createSoldiersFromMap()
 		player->setEnemy(*soldier);
 	}
 }
+
+void SceneExt4::createDogsFromMap()
+{
+	dogs.clear();
+	for (const auto& pos : map->getDogPositions())
+	{
+		Dog* dog = new Dog();
+		dog->init(texProgram);
+		dog->setObjective(*player);
+		dog->setPosition(glm::vec2(pos.x * map->getTileSize(), pos.y * map->getTileSize()));
+		dog->setTileMap(map);
+		dogs.push_back(dog);
+		player->setEnemy(*dog);
+	}
+}
+
 void SceneExt4::checkExitPoints()
 {
 	int px = (int)(player->getPosition().x + 15);
@@ -91,8 +117,23 @@ void SceneExt4::update(int deltaTime)
 	currentTime += deltaTime;
 	player->update(deltaTime);
 
-	for (auto soldier : soldiers) {
-		soldier->update(deltaTime);
+	for (auto it = soldiers.begin(); it != soldiers.end(); ) {
+		if ((*it)->GetHealth() <= 0) {
+			it = soldiers.erase(it);
+		}
+		else {
+			(*it)->update(deltaTime);
+			++it;
+		}
+	}
+	for (auto it = dogs.begin(); it != dogs.end(); ) {
+		if ((*it)->GetHealth() <= 0) {
+			it = dogs.erase(it);
+		}
+		else {
+			(*it)->update(deltaTime);
+			++it;
+		}
 	}
 	checkExitPoints();
 }
@@ -108,8 +149,14 @@ void SceneExt4::render()
 	for (auto soldier : soldiers) {
 		soldier->render(modelview, texProgram);
 	}
-	player->render(modelview,texProgram);
+	for (auto dog : dogs) {
+		dog->render(modelview, texProgram);
+	}
 
+	// Render the PickUp object
+	//pickup.render(modelview, texProgram);
+
+	player->render(modelview, texProgram);
 	texProgram.use();
 	texProgram.setUniformMatrix4f("projection", projection);
 	texProgram.setUniform4f("color", 1.0f, 1.0f, 1.0f, 1.0f);

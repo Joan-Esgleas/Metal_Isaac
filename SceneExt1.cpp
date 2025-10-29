@@ -41,32 +41,26 @@ SceneExt1::~SceneExt1()
 void SceneExt1::init(Player* player)
 {
 	initShaders();
-	map = TileMap::createTileMap("levels/ext03.txt", texProgram);
+	map = TileMap::createTileMap("levels/ext01.txt", texProgram);
 	ui = UI::createUI("levels/menuLVL.txt", texProgram);
 	this->player = player;
 	this->player->init(texProgram);
-	this->player->setPosition(glm::vec2(15 * map->getTileSize(),15 * map->getTileSize()));
+	this->player->setPosition(glm::vec2(10 * map->getTileSize(),13 * map->getTileSize()));
 	this->player->setTileMap(map);
 
 	createSoldiersFromMap();
 	createDogsFromMap();
-	boss = new Boss();
-	boss->init(texProgram);
-	boss->setObjective(*this->player);
-	boss->setPosition(glm::vec2(20 * map->getTileSize(), 19 * map->getTileSize()));
-	boss->setTileMap(map);
-	this->player->setEnemy(*boss);
 
 	projection = glm::ortho(0.f, float(SCREEN_WIDTH), float(SCREEN_HEIGHT),0.f);
 	currentTime =0.0f;
 	/*
- pickup.init(glm::vec2(4 * map->getTileSize(),15 * map->getTileSize()), 
- "images/collectibles_045_yumheart.png", 
- glm::vec2(16,16), 
- glm::vec2(32,32), 
- player, 
- &Player::GetGun,
- texProgram);
+		pickup.init(glm::vec2(4 * map->getTileSize(),15 * map->getTileSize()), 
+		"images/collectibles_045_yumheart.png", 
+		glm::vec2(16,16), 
+		glm::vec2(32,32), 
+		player, 
+		&Player::GetGun,
+		texProgram);
 				*/
 }
 
@@ -153,7 +147,6 @@ void SceneExt1::update(int deltaTime)
 			++it;
 		}
 	}
-	boss->update(deltaTime);
 
 	// Update the PickUp object
  //pickup.update(deltaTime);
@@ -175,7 +168,6 @@ void SceneExt1::render()
 		dog->render(modelview, texProgram);
 	}
 
-	boss->render(modelview, texProgram);
 	// Render the PickUp object
 	//pickup.render(modelview, texProgram);
 

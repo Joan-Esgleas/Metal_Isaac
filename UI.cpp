@@ -177,13 +177,13 @@ bool UI::loadUI(const string& levelFile)
 					if (iconNum >= 0) {
 						ButtonUI* button = new ButtonUI();
 						button->init(textContent, UIsheetFile, glm::ivec2(i * tileSize, j * tileSize), *program,
-							iconNum, 1, glm::vec2(blockSize, blockSize), glm::vec2(tileSize, tileSize/2));
+							iconNum, 1, glm::vec2(blockSize, blockSize), glm::vec2(tileSize, tileSize));
 						buttons.push_back(button);
 					}
 					else {
 						ButtonUI* button = new ButtonUI();
 						button->init(textContent, UIsheetFile, glm::ivec2(i * tileSize, j * tileSize), *program,
-							0, 12, glm::vec2(0, 0), glm::vec2(tileSize, tileSize/2));
+							0, 553, glm::vec2(0, 0), glm::vec2(tileSize, tileSize));
 						buttons.push_back(button);
 					}
 				}
