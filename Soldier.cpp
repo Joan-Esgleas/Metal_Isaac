@@ -365,7 +365,6 @@ void Soldier::idle(int deltaTime) {
 
 void Soldier::update(int deltaTime)
 {
-	// Do nothing if dead (prevents interactions and updates)
 	if (GetHealth() <=0) return;
 
 	sprite->update(deltaTime);

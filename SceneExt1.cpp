@@ -3,13 +3,16 @@
 #include "SceneExt1.h"
 #include <glm/gtc/matrix_transform.hpp>
 #include "Game.h"
+#include "Dog.h"
 
 SceneExt1::SceneExt1() : Scene()
 {
 	map = NULL;
 	player = NULL;
 	ui = NULL;
+	boss = NULL;
 	soldiers.clear();
+	dogs.clear();
 }
 
 SceneExt1::~SceneExt1() 
@@ -20,12 +23,19 @@ SceneExt1::~SceneExt1()
 		delete player;
 	if (ui != NULL)
 		delete ui;
+	if (boss != NULL)
+		delete boss;
 
 	for (auto soldier : soldiers) {
 		if (soldier != NULL)
 			delete soldier;
 	}
 	soldiers.clear();
+	for (auto dog : dogs) {
+		if (dog != NULL)
+			delete dog;
+	}
+	dogs.clear();
 }
 
 void SceneExt1::init(Player* player)
@@ -35,20 +45,28 @@ void SceneExt1::init(Player* player)
 	ui = UI::createUI("levels/menuLVL.txt", texProgram);
 	this->player = player;
 	this->player->init(texProgram);
-	this->player->setPosition(glm::vec2(15 * map->getTileSize(), 15 * map->getTileSize()));
+	this->player->setPosition(glm::vec2(15 * map->getTileSize(),15 * map->getTileSize()));
 	this->player->setTileMap(map);
 
 	createSoldiersFromMap();
-	projection = glm::ortho(0.f, float(SCREEN_WIDTH), float(SCREEN_HEIGHT), 0.f);
-	currentTime = 0.0f;
+	createDogsFromMap();
+	boss = new Boss();
+	boss->init(texProgram);
+	boss->setObjective(*this->player);
+	boss->setPosition(glm::vec2(20 * map->getTileSize(), 19 * map->getTileSize()));
+	boss->setTileMap(map);
+	this->player->setEnemy(*boss);
+
+	projection = glm::ortho(0.f, float(SCREEN_WIDTH), float(SCREEN_HEIGHT),0.f);
+	currentTime =0.0f;
 	/*
-    pickup.init(glm::vec2(4 * map->getTileSize(), 15 * map->getTileSize()), 
-                "images/collectibles_045_yumheart.png", 
-                glm::vec2(16, 16), 
-                glm::vec2(32, 32), 
-                player, 
-                &Player::GetGun,
-                texProgram);
+ pickup.init(glm::vec2(4 * map->getTileSize(),15 * map->getTileSize()), 
+ "images/collectibles_045_yumheart.png", 
+ glm::vec2(16,16), 
+ glm::vec2(32,32), 
+ player, 
+ &Player::GetGun,
+ texProgram);
 				*/
 }
 
@@ -65,6 +83,21 @@ void SceneExt1::createSoldiersFromMap()
 		soldier->setTileMap(map);
 		soldiers.push_back(soldier);
 		player->setEnemy(*soldier);
+	}
+}
+
+void SceneExt1::createDogsFromMap()
+{
+	dogs.clear();
+	for (const auto& pos : map->getDogPositions())
+	{
+		Dog* dog = new Dog();
+		dog->init(texProgram);
+		dog->setObjective(*player);
+		dog->setPosition(glm::vec2(pos.x * map->getTileSize(), pos.y * map->getTileSize()));
+		dog->setTileMap(map);
+		dogs.push_back(dog);
+		player->setEnemy(*dog);
 	}
 }
 
@@ -103,7 +136,7 @@ void SceneExt1::update(int deltaTime)
 	player->update(deltaTime);
 	
 	for (auto it = soldiers.begin(); it != soldiers.end(); ) {
-		if ((*it)->GetHealth() <= 0) {
+		if ((*it)->GetHealth() <=0) {
 			it = soldiers.erase(it);
 		}
 		else {
@@ -111,9 +144,19 @@ void SceneExt1::update(int deltaTime)
 			++it;
 		}
 	}
+	for (auto it = dogs.begin(); it != dogs.end(); ) {
+		if ((*it)->GetHealth() <=0) {
+			it = dogs.erase(it);
+		}
+		else {
+			(*it)->update(deltaTime);
+			++it;
+		}
+	}
+	boss->update(deltaTime);
 
 	// Update the PickUp object
-    //pickup.update(deltaTime);
+ //pickup.update(deltaTime);
 	checkExitPoints();
 }
 
@@ -121,22 +164,26 @@ void SceneExt1::render()
 {
 	texProgram.use();
 	texProgram.setUniformMatrix4f("projection", projection);
-	texProgram.setUniform4f("color", 1.0f, 1.0f, 1.0f, 1.0f);
+	texProgram.setUniform4f("color",1.0f,1.0f,1.0f,1.0f);
 	texProgram.setUniformMatrix4f("modelview", modelview);
-	texProgram.setUniform2f("texCoordDispl", 0.f, 0.f);
+	texProgram.setUniform2f("texCoordDispl",0.f,0.f);
 	map->render();
 	for (auto soldier : soldiers) {
 		soldier->render(modelview,texProgram);
 	}
+	for (auto dog : dogs) {
+		dog->render(modelview, texProgram);
+	}
 
+	boss->render(modelview, texProgram);
 	// Render the PickUp object
 	//pickup.render(modelview, texProgram);
 
 	player->render(modelview,texProgram);
 	texProgram.use();
 	texProgram.setUniformMatrix4f("projection", projection);
-	texProgram.setUniform4f("color", 1.0f, 1.0f, 1.0f, 1.0f);
+	texProgram.setUniform4f("color",1.0f,1.0f,1.0f,1.0f);
 	texProgram.setUniformMatrix4f("modelview", modelview);
-	texProgram.setUniform2f("texCoordDispl", 0.f, 0.f);
+	texProgram.setUniform2f("texCoordDispl",0.f,0.f);
 	ui->render(modelview, projection);
 }

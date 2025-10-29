@@ -7,7 +7,7 @@
 void Bullet::init(ShaderProgram& shaderProgram)
 {
 	speed = 3.f;
-	damage = 1;
+	damage = 10;
 
 	sprite_size.x = 32;
 	sprite_size.y = 32;
