@@ -11,7 +11,7 @@ void Game::init()
 	windowHeight = SCREEN_HEIGHT;
 	windowWidth = SCREEN_WIDTH;
 	player = new Player();
-	currentScene = new SceneMenuEnd();
+	currentScene = new SceneMenuIni();
 	currentScene->init(player);
 
 	if (Audio::Init()) {

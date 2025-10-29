@@ -8,8 +8,8 @@ enum PlayerAnims
 };
 
 void Gun::init(ShaderProgram& shaderProgram) {
-	sprite_size.x = 32;
-	sprite_size.y = 32;
+	sprite_size.x = 48;
+	sprite_size.y = 48;
 
 	attackAnimDuration = 100;
 	attackCooldown = attackAnimDuration * 3;

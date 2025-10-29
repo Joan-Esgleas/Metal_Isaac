@@ -43,7 +43,6 @@ void SceneExt2::init(Player* player)
 	map = TileMap::createTileMap("levels/ext02.txt", texProgram);
 	ui = UI::createUI("levels/menuLVL.txt", texProgram);
 	this->player = player;
-	this->player->init(texProgram);
 	this->player->setPosition(glm::vec2(10 * map->getTileSize(), 10 * map->getTileSize()));
 	this->player->setTileMap(map);
 	createSoldiersFromMap();

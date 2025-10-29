@@ -43,7 +43,6 @@ void SceneInt18::init(Player* player)
 	map = TileMap::createTileMap("levels/int18.txt", texProgram);
 	ui = UI::createUI("levels/menuLVL.txt", texProgram);
 	this->player = player;
-	this->player->init(texProgram);
 	this->player->setPosition(glm::vec2(10 * map->getTileSize(), 10 * map->getTileSize()));
 	this->player->setTileMap(map);
 	createSoldiersFromMap();
@@ -94,8 +93,8 @@ void SceneInt18::checkExitPoints()
 				int pY = int((py + dy) / map->getTileSize());
 				if (eX == pX && eY == pY)
 				{
-					if (name == "int10") Game::instance().changeScene(new SceneInt10(), glm::ivec2(13 * map->getTileSize(), (SPAWN_U + 4) * map->getTileSize()));
-					if (name == "end") Game::instance().changeScene(new SceneMenuIni());
+					//if (name == "int10") Game::instance().changeScene(new SceneInt10(), glm::ivec2(13 * map->getTileSize(), (SPAWN_U + 4) * map->getTileSize()));
+					if (name == "end" && boss->GetHealth()<= 0) Game::instance().changeScene(new SceneMenuEnd());
 				}
 			}
 		}
