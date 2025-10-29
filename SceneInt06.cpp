@@ -9,7 +9,9 @@ SceneInt06::SceneInt06() : Scene()
 	map = NULL;
 	player = NULL;
 	ui = NULL;
+	boss = NULL;
 	soldiers.clear();
+	dogs.clear();
 }
 
 SceneInt06::~SceneInt06() 
@@ -20,12 +22,19 @@ SceneInt06::~SceneInt06()
 		delete player;
 	if (ui != NULL)
 		delete ui;
+	if (boss != NULL)
+		delete boss;
 
 	for (auto soldier : soldiers) {
 		if (soldier != NULL)
 			delete soldier;
 	}
 	soldiers.clear();
+	for (auto dog : dogs) {
+		if (dog != NULL)
+			delete dog;
+	}
+	dogs.clear();
 }
 
 void SceneInt06::init(Player* player)
@@ -60,22 +69,30 @@ void SceneInt06::createSoldiersFromMap()
 
 void SceneInt06::checkExitPoints()
 {
+	int px = (int)(player->getPosition().x + 15);
+	int py = (int)(player->getPosition().y + 23);
 	std::vector<std::pair<std::string, std::pair<int, int>>> exitPositions = map->getExitPositions();
 	for (const auto& point : exitPositions)
 	{
 		std::string name = point.first;
 		int eX = point.second.first;
 		int eY = point.second.second;
-		int pX = player->getPosition().x / map->getTileSize();
-		int pY = player->getPosition().y / map->getTileSize();
 
-		std::cout << eX << eY << pX << pY << endl;
+		//std::cout << eX << eY << pX << pY << endl;
 
-		if (eX / 2 == pX / 2 && eY / 2 == pY / 2)
+		for (int dy = 0; dy < 2; ++dy)
 		{
-			if (name == "int05") Game::instance().changeScene(new SceneInt05(), glm::ivec2(2 * map->getTileSize(), player->getPosition().y));
-			if (name == "int07") Game::instance().changeScene(new SceneInt07(), glm::ivec2(player->getPosition().x, 22 * map->getTileSize()));
-			if (name == "int03") Game::instance().changeScene(new SceneInt03(), glm::ivec2(player->getPosition().x, 2 * map->getTileSize()));
+			for (int dx = 0; dx < 2; ++dx)
+			{
+				int pX = int((px + dx) / map->getTileSize());
+				int pY = int((py + dy) / map->getTileSize());
+				if (eX == pX && eY == pY)
+				{
+					if (name == "int05") Game::instance().changeScene(new SceneInt05(), glm::ivec2(SPAWN_L * map->getTileSize(), player->getPosition().y));
+					if (name == "int07") Game::instance().changeScene(new SceneInt07(), glm::ivec2(player->getPosition().x, SPAWN_D * map->getTileSize()));
+					if (name == "int03") Game::instance().changeScene(new SceneInt03(), glm::ivec2(player->getPosition().x, SPAWN_U * map->getTileSize()));
+				}
+			}
 		}
 	}
 }
@@ -85,8 +102,23 @@ void SceneInt06::update(int deltaTime)
 	currentTime += deltaTime;
 	player->update(deltaTime);
 
-	for (auto soldier : soldiers) {
-		soldier->update(deltaTime);
+	for (auto it = soldiers.begin(); it != soldiers.end(); ) {
+		if ((*it)->GetHealth() <= 0) {
+			it = soldiers.erase(it);
+		}
+		else {
+			(*it)->update(deltaTime);
+			++it;
+		}
+	}
+	for (auto it = dogs.begin(); it != dogs.end(); ) {
+		if ((*it)->GetHealth() <= 0) {
+			it = dogs.erase(it);
+		}
+		else {
+			(*it)->update(deltaTime);
+			++it;
+		}
 	}
 	checkExitPoints();
 }
@@ -102,8 +134,14 @@ void SceneInt06::render()
 	for (auto soldier : soldiers) {
 		soldier->render(modelview, texProgram);
 	}
-	player->render(modelview,texProgram);
+	for (auto dog : dogs) {
+		dog->render(modelview, texProgram);
+	}
 
+	// Render the PickUp object
+	//pickup.render(modelview, texProgram);
+
+	player->render(modelview, texProgram);
 	texProgram.use();
 	texProgram.setUniformMatrix4f("projection", projection);
 	texProgram.setUniform4f("color", 1.0f, 1.0f, 1.0f, 1.0f);

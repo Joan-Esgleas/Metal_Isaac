@@ -21,7 +21,6 @@ public:
 
 
 	glm::ivec2 GetSpriteSize() { return sprite_size; };
-	glm::fvec4 GetColor() { return color; };
 	Texture GetSpritesheet() { return spritesheet; };
 	Sprite* GetSprite() { return sprite; };
 protected:
@@ -29,7 +28,6 @@ protected:
 	Sprite* sprite;
 	TileMap* map;
 	glm::ivec2 sprite_size;
-	glm::fvec4 color;
 	int damage;
 	int attackCooldown;
 	int attackCooldownTimer;

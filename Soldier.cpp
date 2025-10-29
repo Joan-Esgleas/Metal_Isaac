@@ -23,8 +23,8 @@ Soldier::~Soldier()
 void Soldier::init(ShaderProgram& shaderProgram)
 {
 
-	sprite_size.x = 32;
-	sprite_size.y = 32;
+	sprite_size.x = 48;
+	sprite_size.y = 48;
 
 	colision_size.x = 32;
 	colision_size.y = 32;
@@ -41,7 +41,7 @@ void Soldier::init(ShaderProgram& shaderProgram)
 
 	changeState(PATROL);
 
-	spritesheet.loadFromFile("images/mySolidSnake2.png", TEXTURE_PIXEL_FORMAT_RGBA);
+	spritesheet.loadFromFile("images/mySoldier.png", TEXTURE_PIXEL_FORMAT_RGBA);
 	sprite = Sprite::createSprite(glm::ivec2(sprite_size.x, sprite_size.y), glm::vec2(0.25, 0.25), &spritesheet, &shaderProgram);
 	sprite->setNumberAnimations(12);
 
@@ -410,7 +410,7 @@ bool Soldier::playerInFieldOfview() {
 		alfa = glm::atan(diff.x / diff.y);
 		alfa = glm::degrees(alfa);
 	}
-	double maxang = 10.0f;
+	double maxang = 20.0f;
 	glm::vec2 inc = glm::normalize(diff);
 	glm::vec2 p = position;
 

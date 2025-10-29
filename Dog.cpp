@@ -22,7 +22,7 @@ Dog::~Dog()
 
 void Dog::init(ShaderProgram& shaderProgram)
 {
- sprite_size = glm::ivec2(32,32);
+ sprite_size = glm::ivec2(48,48);
  colision_size = glm::ivec2(28,28);
 
  movement_speed =1.7f;
@@ -38,7 +38,7 @@ void Dog::init(ShaderProgram& shaderProgram)
  lastDirection = Direction::NONE;
  currentDirection = Direction::NONE;
 
- spritesheet.loadFromFile("images/dog.png", TEXTURE_PIXEL_FORMAT_RGBA);
+ spritesheet.loadFromFile("images/myDog.png", TEXTURE_PIXEL_FORMAT_RGBA);
  sprite = Sprite::createSprite(glm::ivec2(sprite_size.x, sprite_size.y), glm::vec2(0.25f,0.25f), &spritesheet, &shaderProgram);
  sprite->setNumberAnimations(12);
 

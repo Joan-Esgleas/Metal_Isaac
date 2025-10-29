@@ -69,6 +69,8 @@ public:
 
 	void changeScene(Scene* scene, glm::ivec2 posPlayer);
 	void changeScene(Scene* scene);
+	int getPlayerHealth() { return player->GetHealth(); };
+	string getPlayerItem() { return player->GetItem(); };
 
 
 	void buttonStart();

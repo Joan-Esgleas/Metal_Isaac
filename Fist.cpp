@@ -8,17 +8,15 @@ enum PlayerAnims
 };
 
 void Fist::init(ShaderProgram& shaderProgram) {
-	sprite_size.x = 32;
-	sprite_size.y = 32;
-
-	color = glm::fvec4(1.0f, 1.0f, 1.0f, 1.0f);
+	sprite_size.x = 48;
+	sprite_size.y = 48;
 
 	attackAnimDuration = 100;
 	attackCooldown = attackAnimDuration * 3;
 	damage = 10;
 
 
-	spritesheet.loadFromFile("images/mySolidSnake2.png", TEXTURE_PIXEL_FORMAT_RGBA);
+	spritesheet.loadFromFile("images/mySolidSnake.png", TEXTURE_PIXEL_FORMAT_RGBA);
 	sprite = Sprite::createSprite(glm::ivec2(sprite_size.x, sprite_size.y), glm::vec2(0.25, 0.25), &spritesheet, &shaderProgram);
 
 	sprite->setNumberAnimations(12);

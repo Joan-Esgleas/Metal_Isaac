@@ -16,7 +16,7 @@ void Player::init(ShaderProgram &shaderProgram)
 
 	invincible = false;
 	invincibleTimer =0;
-	invincibleDuration =200;
+	invincibleDuration =600;
 	healTimer = 0;
 	healDuration = 800;
 
@@ -29,6 +29,8 @@ void Player::init(ShaderProgram &shaderProgram)
 	facing = Facing::Down;
 	isMoving = false;
 
+	color = glm::fvec4(1.0f);
+
 	fist = new Fist();
 	fist->init(shaderProgram);
 	fist->setCollision(colision_size);
@@ -38,7 +40,6 @@ void Player::init(ShaderProgram &shaderProgram)
 	currentWeapon = fist;
 
 	sprite_size = currentWeapon->GetSpriteSize();
-	color = currentWeapon->GetColor();
 	spritesheet = currentWeapon->GetSpritesheet();
 	sprite = currentWeapon->GetSprite();
 	sprite->setPosition(glm::vec2(float(position.x), float(position.y)));
@@ -47,16 +48,16 @@ void Player::init(ShaderProgram &shaderProgram)
 void Player::update(int deltaTime)
 {
 	if (invincible) {
+		color = glm::fvec4(1.0f, 0.0f, 0.0f, 1.0f);
 		invincibleTimer -= deltaTime;
 		if (invincibleTimer <=0) {
 			invincible = false;
+			color = glm::fvec4(1.0f, 1.0f, 1.0f, 1.0f);
 			invincibleTimer =0;
 		}
 	}
 	healTimer -= deltaTime;
 	if (healTimer <= 0) healTimer = 0;
-
-	color = invincible ? glm::fvec4(1.0f,0.0f,0.0f,1.0f) : glm::fvec4(1.0f,1.0f,1.0f,1.0f);
 
 	if (Game::instance().getKey(GLFW_KEY_C)) {
 		if (currentItem == "") {
@@ -178,8 +179,13 @@ void Player::update(int deltaTime)
 		Game::instance().keyReleased(GLFW_KEY_I);
 	}
 	if (Game::instance().getKey(GLFW_KEY_K)) {
-		Game::instance().reset();
+		//Game::instance().reset();
+		Game::instance().changeScene(new SceneInt01(), glm::ivec2(13 * map->getTileSize(), 20 * map->getTileSize()));
 		Game::instance().keyReleased(GLFW_KEY_K);
+	}
+	if (Game::instance().getKey(GLFW_KEY_B)) {
+		Game::instance().changeScene(new SceneInt18(), glm::ivec2(13 * map->getTileSize(), 20 * map->getTileSize()));
+		Game::instance().keyReleased(GLFW_KEY_B);
 	}
 	sprite->update(deltaTime);
 	gun->update(deltaTime);
@@ -194,7 +200,6 @@ void Player::setEnemy(Character& enemy){
 void Player::changeWeapon(Weapon& new_weapon) {
 	currentWeapon = &new_weapon;
 	sprite_size = currentWeapon->GetSpriteSize();
-	color = currentWeapon->GetColor();
 	spritesheet = currentWeapon->GetSpritesheet();
 	sprite = currentWeapon->GetSprite();
 	sprite->setPosition(glm::vec2(float(position.x), float(position.y)));
@@ -229,7 +234,6 @@ void Player::GetRations() {
 void Player::EquipGun() {
 	currentWeapon = gun;
 	sprite_size = currentWeapon->GetSpriteSize();
-	color = currentWeapon->GetColor();
 	spritesheet = currentWeapon->GetSpritesheet();
 	sprite = currentWeapon->GetSprite();
 	sprite->setPosition(glm::vec2(float(position.x), float(position.y)));
@@ -239,7 +243,6 @@ void Player::EquipGun() {
 void Player::EquipFist() {
 	currentWeapon = fist;
 	sprite_size = currentWeapon->GetSpriteSize();
-	color = currentWeapon->GetColor();
 	spritesheet = currentWeapon->GetSpritesheet();
 	sprite = currentWeapon->GetSprite();
 	sprite->setPosition(glm::vec2(float(position.x), float(position.y)));
@@ -272,6 +275,7 @@ void Player::takeDamage(int damage) {
 		return;
 
 	Character::takeDamage(damage);
+	color = glm::fvec4(1.0f, 0.0f, 0.0f, 1.0f);
 	invincible = true;
 	invincibleTimer = invincibleDuration;
 	Audio::PlayOneShot("audio/hurt_grunt.wav",0.5f);

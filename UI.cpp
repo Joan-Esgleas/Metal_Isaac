@@ -53,7 +53,7 @@ void UI::render(glm::mat4 modelview, glm::mat4 projection) const
 
 	for (auto text : texts) {
 		program->use();
-		text->render(16, glm::vec4(1.0f, 1.0f, 1.0f, 1.0f), modelview, projection);
+		text->render(24, glm::vec4(1.0f, 1.0f, 1.0f, 1.0f), modelview, projection);
 	}
 
 }
@@ -177,13 +177,13 @@ bool UI::loadUI(const string& levelFile)
 					if (iconNum >= 0) {
 						ButtonUI* button = new ButtonUI();
 						button->init(textContent, UIsheetFile, glm::ivec2(i * tileSize, j * tileSize), *program,
-							iconNum, 1, glm::vec2(blockSize, blockSize), glm::vec2(tileSize, tileSize/2));
+							iconNum, 1, glm::vec2(blockSize, blockSize), glm::vec2(tileSize, tileSize));
 						buttons.push_back(button);
 					}
 					else {
 						ButtonUI* button = new ButtonUI();
 						button->init(textContent, UIsheetFile, glm::ivec2(i * tileSize, j * tileSize), *program,
-							0, 12, glm::vec2(0, 0), glm::vec2(tileSize, tileSize/2));
+							0, 553, glm::vec2(0, 0), glm::vec2(tileSize*2, tileSize*2));
 						buttons.push_back(button);
 					}
 				}

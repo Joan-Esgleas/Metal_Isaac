@@ -8,14 +8,24 @@
 #include <functional>
 #include "ShaderProgram.h"
 #include "TileMap.h"
+#include "UI.h"
 #include "Player.h"
 #include "Soldier.h"
-#include "UI.h"
+#include "Dog.h"
+#include "Boss.h"
+#include "Bullet.h"
+#include "PickUp.h"
+#include "list"
 
 // Scene contains all the entities of our game.
 // It is responsible for updating and render them.
 #define MAP_W_TILES 32
 #define MAP_H_TILES 24
+
+#define SPAWN_L 1
+#define SPAWN_R 29
+#define SPAWN_U 1
+#define SPAWN_D 21
 
 class Scene
 {

@@ -14,13 +14,18 @@ public:
 
 protected:
 	void createSoldiersFromMap();
+	void createDogsFromMap();
 	void checkExitPoints();
 
 protected:
 	TileMap* map;
 	UI* ui;
 	Player* player;
-	std::vector<Soldier*> soldiers;
+	Boss* boss;
+	PickUp pickup;
+
+	std::list<Soldier*> soldiers;
+	std::list<Dog*> dogs;
 };
 #endif
 

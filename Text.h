@@ -70,6 +70,7 @@ private:
 	static bool bLibInit;
 	static FT_Library library;
 	string text_content;
+	bool esVida = false;
 };
 
 

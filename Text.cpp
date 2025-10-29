@@ -4,6 +4,8 @@
 #include <GL/gl.h>
 #include <glm/gtc/matrix_transform.hpp>
 #include "Text.h"
+#include "Game.h"
+#include <string>
 
 
 #define ATLAS_FONT_SIZE 64
@@ -55,7 +57,14 @@ bool Text::init(const string& text_content)
 	}
 
 	FT_Set_Pixel_Sizes(face, ATLAS_FONT_SIZE, ATLAS_FONT_SIZE);
-	this->text_content = text_content;
+	if (text_content == "vida") {
+		esVida = true;
+		this->text_content = std::to_string(Game::instance().getPlayerHealth());
+	}
+	else {
+		esVida = false;
+		this->text_content = Game::instance().getPlayerItem();
+	}
 
 	if (!extractCharSizes(&maxCharWidth, &maxCharHeight))
 		return false;
@@ -140,6 +149,13 @@ void Text::render(const glm::vec2& pixel, int size, const glm::vec4& color, glm:
 void Text::render(int size, const glm::vec4& color, glm::mat4 modelview, glm::mat4 projection)
 {
 	glm::vec2 pixel = glm::vec2(float(tileMapDispl.x + posText.x), float(tileMapDispl.y + posText.y));
+	if (esVida == true) {
+
+		this->text_content = std::to_string(Game::instance().getPlayerHealth());
+	}
+	else {
+		this->text_content = Game::instance().getPlayerItem();
+	}
 	render(pixel, size, color, modelview, projection);
 }
 
