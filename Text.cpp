@@ -59,11 +59,18 @@ bool Text::init(const string& text_content)
 	FT_Set_Pixel_Sizes(face, ATLAS_FONT_SIZE, ATLAS_FONT_SIZE);
 	if (text_content == "vida") {
 		esVida = true;
+		esObjeto = false;
 		this->text_content = std::to_string(Game::instance().getPlayerHealth());
+	}
+	else if (text_content == "objetos") {
+		esVida = false;
+		esObjeto = true;
+		this->text_content = Game::instance().getPlayerItem();
 	}
 	else {
 		esVida = false;
-		this->text_content = Game::instance().getPlayerItem();
+		esObjeto = false;
+		this->text_content = text_content;
 	}
 
 	if (!extractCharSizes(&maxCharWidth, &maxCharHeight))
@@ -149,12 +156,16 @@ void Text::render(const glm::vec2& pixel, int size, const glm::vec4& color, glm:
 void Text::render(int size, const glm::vec4& color, glm::mat4 modelview, glm::mat4 projection)
 {
 	glm::vec2 pixel = glm::vec2(float(tileMapDispl.x + posText.x), float(tileMapDispl.y + posText.y));
-	if (esVida == true) {
-
+	if (esVida) {
 		this->text_content = std::to_string(Game::instance().getPlayerHealth());
 	}
-	else {
+	else if (esObjeto) {
+		esVida = false;
+		esObjeto = true;
 		this->text_content = Game::instance().getPlayerItem();
+	}
+	else {
+		this->text_content = text_content;
 	}
 	render(pixel, size, color, modelview, projection);
 }
